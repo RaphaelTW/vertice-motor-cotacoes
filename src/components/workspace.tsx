@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { version } from "../../package.json";
 import {
   House,
   SquaresFour,
@@ -635,6 +636,17 @@ export function Workspace({
                   <section className="surface settings-about">
                     <h2>Pensado para acompanhar você.</h2>
                     <ul className="p-list p-list-touch p-list-inset">
+                      <li className="p-list-row">
+                        <span className="p-list-label">
+                          <span className="p-list-title">
+                            Versão do Vértice
+                          </span>
+                          <span className="p-list-subtitle">
+                            Versão instalada neste ambiente
+                          </span>
+                        </span>
+                        <span className="p-list-detail">{version}</span>
+                      </li>
                       <li className="p-list-row">
                         <span className="p-list-label">
                           <span className="p-list-title">Puppertino 2.0</span>
