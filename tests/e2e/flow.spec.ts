@@ -3,7 +3,7 @@ test("laboratório: P01, personalização, proposta e temas", async ({ page }) =
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/laboratorio");
   await expect(
-    page.getByRole("heading", { name: "Tudo pronto para seguir." }),
+    page.getByRole("heading", { name: "Visão geral" }),
   ).toBeVisible();
   await page.screenshot({
     path: "public/manual/inicio-claro.png",

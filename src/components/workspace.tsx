@@ -184,43 +184,45 @@ export function Workspace({
         className="app-sidebar p-sidebar p-sidebar-touch p-sidebar-touch-compact"
       >
         <Brand />
-        <div className="workspace-label">
-          <span className="status-dot" />
-          {lab ? "Laboratório de cotações" : "Seu espaço comercial"}
-        </div>
-        <button
-          className={primary + " new-button"}
-          onClick={() => setScreen("new")}
-        >
-          <Plus weight="bold" /> Nova negociação
-        </button>
-        <div className="nav-caption">ESPAÇO DE TRABALHO</div>
-        <nav aria-label="Menu principal">
-          {menus.map(({ id, label, Icon }) => (
-            <button
-              key={id}
-              className={
-                "p-sidebar-row nav-action " +
-                (id === screen ? "p-selected" : "")
-              }
-              aria-current={id === screen ? "page" : undefined}
-              onClick={() => setScreen(id)}
-            >
-              <Icon size={21} weight={id === screen ? "fill" : "regular"} />
-              <span>{label}</span>
-              {id === screen && <span className="nav-indicator" />}
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-help">
-          <span className="tiny-icon">
-            <BookOpen size={21} />
-          </span>
-          <strong>Um bom começo.</strong>
-          <p>Veja como transformar uma conversa em proteção.</p>
-          <a className="text-link" href="/manual">
-            Conhecer o fluxo <ArrowUpRight />
-          </a>
+        <div className="sidebar-scroll">
+          <div className="workspace-label">
+            <span className="status-dot" />
+            {lab ? "Laboratório de cotações" : "Seu espaço comercial"}
+          </div>
+          <button
+            className={primary + " new-button"}
+            onClick={() => setScreen("new")}
+          >
+            <Plus weight="bold" /> Nova negociação
+          </button>
+          <div className="nav-caption">ESPAÇO DE TRABALHO</div>
+          <nav aria-label="Menu principal">
+            {menus.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                className={
+                  "p-sidebar-row nav-action " +
+                  (id === screen ? "p-selected" : "")
+                }
+                aria-current={id === screen ? "page" : undefined}
+                onClick={() => setScreen(id)}
+              >
+                <Icon size={21} weight={id === screen ? "fill" : "regular"} />
+                <span>{label}</span>
+                {id === screen && <span className="nav-indicator" />}
+              </button>
+            ))}
+          </nav>
+          <div className="sidebar-help">
+            <span className="tiny-icon">
+              <BookOpen size={21} />
+            </span>
+            <strong>Um bom começo.</strong>
+            <p>Veja como transformar uma conversa em proteção.</p>
+            <a className="text-link" href="/manual">
+              Conhecer o fluxo <ArrowUpRight />
+            </a>
+          </div>
         </div>
         <div className="sidebar-account">
           <span className="avatar">
@@ -240,14 +242,14 @@ export function Workspace({
           </span>
           {!lab && (
             <button
-              className="icon-button"
+              className="logout-button"
               aria-label="Sair da conta"
               onClick={async () => {
                 await browserDb().auth.signOut();
                 location.href = "/";
               }}
             >
-              <SignOut />
+              <SignOut /> <span>Sair da conta</span>
             </button>
           )}
         </div>
@@ -271,7 +273,7 @@ export function Workspace({
             <ShieldCheck size={19} />
             <span>Seu espaço</span>
             <span>/</span>
-            <strong>{title}</strong>
+            <h1 className="navbar-title">{title}</h1>
           </div>
           <div className="topbar-actions">
             {lab && (
@@ -280,45 +282,9 @@ export function Workspace({
               </span>
             )}
             <ThemeToggle />
-            <span className="avatar">
-              {lab ? "L" : (profile?.name || "V")[0]}
-            </span>
           </div>
         </header>
         <main className="content">
-          <div className="page-heading">
-            <div>
-              <span className="eyebrow">
-                {lab
-                  ? "EXPLORE COM AS TABELAS REAIS"
-                  : "CADA CONVERSA, UMA NOVA POSSIBILIDADE"}
-              </span>
-              <h1>
-                {screen === "home"
-                  ? `Tudo pronto para seguir${profile?.name ? ", " + profile.name.split(" ")[0] : ""}.`
-                  : title}
-                <span className="heading-dot">
-                  {screen === "home" ? "" : "."}
-                </span>
-              </h1>
-              <p className="muted">
-                {screen === "home"
-                  ? "Uma visão do seu comercial. Mais clareza para o próximo passo."
-                  : screen === "new"
-                    ? "Do primeiro contato à proteção ideal, sem complicação."
-                    : screen === "settings"
-                      ? "Seu espaço, do seu jeito."
-                      : screen === "funnel"
-                        ? "Acompanhe cada conversa até a próxima conquista."
-                        : "Cada proposta, com os valores preservados no tempo."}
-              </p>
-            </div>
-            {screen === "home" && (
-              <button className={primary} onClick={() => setScreen("new")}>
-                <Plus /> Nova negociação
-              </button>
-            )}
-          </div>
           {lab && (
             <Notice>
               Laboratório público: calcula com as tabelas oficiais, sem gravar

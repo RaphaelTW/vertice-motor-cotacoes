@@ -2766,3 +2766,140 @@ body:has(.login-shell) .storage-notice {
     font-size: 10px;
   }
 }
+
+/* Sidebar footer stays visible; only the navigation area scrolls. */
+.app-sidebar.p-sidebar {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  min-height: 0;
+  padding-top: 24px;
+  padding-bottom: 16px;
+}
+.app-sidebar > .brand {
+  flex-shrink: 0;
+}
+.sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 18px;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+.sidebar-scroll .workspace-label {
+  margin-top: 8px;
+}
+.sidebar-scroll .sidebar-help {
+  margin-top: 24px;
+}
+.sidebar-account {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 14px;
+  margin-top: 0;
+}
+.sidebar-account > span:nth-child(2) {
+  min-width: 0;
+}
+.sidebar-account strong {
+  overflow-wrap: anywhere;
+}
+.logout-button {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.logout-button:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.logout-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.avatar {
+  background: linear-gradient(135deg, #00c3ef, #1674f5 50%, #142fc6);
+  color: #fff;
+  box-shadow: 0 3px 9px #2671ed20;
+}
+.navbar-title {
+  font: inherit;
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.login-story .protection-art {
+  display: block;
+  height: 220px;
+  max-width: 390px;
+  margin: 22px 0;
+}
+.login-story .protection-card {
+  background: linear-gradient(135deg, #00bdeb, #1975f4 50%, #1737cc);
+  color: #fff;
+  box-shadow: 0 16px 38px #2671ed25;
+  border: 1px solid #ffffff80;
+}
+.login-story .protection-card > strong,
+.login-story .protection-card .eyebrow,
+.login-story .art-icon,
+.login-story .art-bottom {
+  color: #fff;
+}
+.login-story .floating-pill {
+  background: #fff;
+  color: #2671ed;
+}
+@media (max-height: 740px) {
+  .login-story .protection-art {
+    height: 180px;
+    margin: 14px 0;
+  }
+  .login-story .protection-card {
+    padding: 18px 22px;
+  }
+  .login-story .protection-card .eyebrow {
+    margin-bottom: 14px;
+  }
+  .login-story .protection-card > strong {
+    font-size: 24px;
+  }
+  .login-story .art-bottom {
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+  .sidebar-scroll .sidebar-help {
+    padding: 14px;
+  }
+  .sidebar-scroll .new-button {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .app-sidebar.p-sidebar {
+    display: none;
+  }
+  .navbar-title {
+    font-size: 12px;
+  }
+}
