@@ -1,0 +1,78 @@
+# Vértice — Motor de cotações
+
+Proteção veicular com interface inspirada no iOS, construída com Next.js, TypeScript, Puppertino 2.0 e Supabase. Temas claro, escuro e automático, fluxo responsivo, motor com as regras R1–R26 e manual ilustrado.
+
+**Estado da entrega:** motor e laboratório validados localmente. O espaço comercial tem integração implementada, mas precisa de um projeto Supabase configurado e de validação com credenciais reais. Não apresentar como entrega completa antes dessa etapa.
+
+## Rodar localmente
+
+Use Node.js 22 LTS.
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra http://localhost:3000. Sem variáveis, a tela inicial explica a configuração e oferece o laboratório público em `/laboratorio`. Ele usa os dados oficiais, não salva dados pessoais nem substitui o fluxo autenticado.
+
+## Conectar o Supabase gratuito
+
+1. Crie um projeto no plano Free.
+2. Execute `supabase/migrations/001_initial.sql` no SQL Editor.
+3. Copie `.env.example` para `.env.local` e preencha URL, chave pública e service role. Nunca publique a chave service role nem use prefixo NEXT_PUBLIC nela.
+4. Em Authentication, desabilite o cadastro público. Crie o primeiro usuário pelo painel e defina nome, telefone e `role = admin` na tabela `profiles`. O telefone deve incluir país e DDD para o WhatsApp.
+5. Execute `npm run seed` para importar as tabelas oficiais. Alternativamente, o primeiro administrador pode usar o botão de importação da interface.
+6. Entre no aplicativo. Em Ajustes, crie um usuário vendedor com senha de no mínimo 12 caracteres. Compartilhe os acessos de avaliação em campo privado, nunca no repositório.
+7. Valide que o vendedor só enxerga as próprias negociações, não altera o catálogo e não acessa a gestão de usuários. Teste a proposta em aba anônima.
+
+As cotações são calculadas no servidor, não aceitam preços enviados pelo navegador e são gravadas em uma transação com a negociação. Um trigger proíbe alterar o snapshot. Políticas RLS isolam vendedores; administradores editam a operação. Propostas públicas são acessadas somente por token aleatório e não expõem listagem de dados.
+
+## Publicar na Vercel Hobby
+
+Importe este repositório na Vercel, mantenha o preset Next.js e Node.js 22 e configure:
+
+```text
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+```
+
+Faça o deploy após configurar as variáveis. As variáveis NEXT_PUBLIC são incorporadas durante a compilação; quando mudarem, faça um novo deploy. Não é necessário serviço pago ou domínio próprio. Confirme o login em aba anônima, emita uma cotação, abra o link público e confira o acesso de ambos os perfis antes de enviar o desafio.
+
+## Verificações
+
+```sh
+npm test
+npm run build
+npm run typecheck
+npx playwright install chromium
+npm run test:e2e
+```
+
+O teste do motor compara todos os campos esperados de P01–P10, incluindo serviços, adicionais, adesão, participação, faixas, vigência e seleção. Outros casos verificam entrada inválida, arredondamento de meio centavo, conflito configurado e adesão zero. O teste de navegador percorre cotação, cupom, prévia, temas, persistência, viewport de 390px, páginas públicas e bloqueio da API sem autenticação. Login e banco precisam de validação adicional no ambiente conectado.
+
+## Usar
+
+Entre → Nova negociação → Cliente → Veículo → Compare e escolha → Emitir → Compartilhe o link → Atualize o funil.
+
+- [Manual ilustrado](docs/manual.md), também disponível em `/manual`.
+- [Arquitetura e limitações](docs/architecture.md).
+- `/design-system`: amostras de componentes e índice pesquisável de todas as classes do pacote Puppertino.
+- `docs/playbook.md`: regras oficiais do desafio.
+- `data/dados.json`: tabelas oficiais e casos de conferência, importados sem inventar preços.
+
+## Decisões
+
+Dinheiro em centavos inteiros e arredondamento via BigInt. Tabela vigente pela data da cotação. Versão exata vence família; maior prefixo vence menor; desempate pela categoria. O catálogo fica em JSONB para preservar o formato oficial; o editor administrativo trabalha por seção, em JSON validado. O banco armazena as listas completas de veículos. O layout usa fontes do sistema, Phosphor e o CSS completo do Puppertino. As classes disponíveis ficam documentadas; variantes incompatíveis não são aplicadas simultaneamente.
+
+A consulta FIPE é opcional e mantém o preenchimento manual se houver limite ou falha na API. O laboratório é explicitamente identificado e não contém vendas, clientes ou indicadores fictícios. Temas usam localStorage apenas para preferência visual.
+
+Limitações: editor administrativo em JSON; sem auditoria e controle de concorrência do catálogo; funil começa após emissão da cotação; histórico limitado aos 300 registros recentes; edição de perfis existentes pelo painel Supabase; sem recuperação de senha no app, assinatura eletrônica ou envio automático de mensagens. Veja os detalhes na arquitetura.
+
+## Referências e licença
+
+- [Puppertino](https://puppertino.com/docs/) · [repositório MIT](https://github.com/codedgar/Puppertino).
+- [Supabase Auth SSR](https://supabase.com/docs/guides/auth/server-side/nextjs).
+- [FIPE API v2](https://deividfortuna.github.io/fipe/v2/).
+
+Desenvolvido por Raphael com assistência do Codex. Os commits registram a coautoria da IA.

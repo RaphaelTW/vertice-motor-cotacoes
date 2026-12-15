@@ -1,0 +1,79 @@
+import { test, expect } from "@playwright/test";
+test("laboratório: P01, personalização, proposta e temas", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/laboratorio");
+  await expect(
+    page.getByRole("heading", { name: "Tudo pronto para seguir." }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "public/manual/inicio-claro.png",
+    fullPage: true,
+  });
+  await page
+    .getByRole("button", { name: "Nova negociação", exact: true })
+    .first()
+    .click();
+  await page.getByLabel("Carregar caso oficial").selectOption("P01");
+  await page.getByRole("button", { name: "Continuar para o veículo" }).click();
+  await page.getByRole("button", { name: "Encontrar proteção" }).click();
+  await expect(
+    page.getByText("R$ 275,05", { exact: false }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText("R$ 329,05", { exact: false }).first(),
+  ).toBeVisible();
+  await page.screenshot({ path: "public/manual/planos.png", fullPage: true });
+  await page.getByLabel("Cupom de desconto").selectOption("10");
+  await expect(
+    page.getByText("R$ 296,15", { exact: false }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Visualizar proposta" }).click();
+  await expect(
+    page.getByRole("heading", { name: /Sua tranquilidade tem plano/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("PRÉVIA DA PROPOSTA", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Voltar para a cotação" }).click();
+  await page
+    .getByRole("button", { name: "Ajustes", exact: true })
+    .first()
+    .click();
+  await page.getByText("Escuro", { exact: true }).click();
+  await expect(page.locator("body")).toHaveClass(/p-dark-mode/);
+  await page.reload();
+  await expect(page.locator("body")).toHaveClass(/p-dark-mode/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({
+    path: "public/manual/inicio-escuro-mobile.png",
+    fullPage: false,
+  });
+  await expect(
+    page.getByRole("navigation", { name: "Navegação móvel" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBeTruthy();
+});
+test("páginas públicas e proteção da API", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Mais proteção. Menos complicação." }),
+  ).toBeVisible();
+  await page.goto("/design-system");
+  await expect(
+    page.getByRole("heading", { name: "Índice completo de classes" }),
+  ).toBeVisible();
+  await page.getByLabel("Buscar classe").fill("p-tab-bar");
+  await expect(page.getByText("p-tab-bar", { exact: true })).toBeVisible();
+  await page.goto("/manual");
+  await expect(
+    page.getByRole("heading", { name: /Da conversa à proteção/ }),
+  ).toBeVisible();
+  await page.goto("/p/token-invalido");
+  await expect(page.getByText("404")).toBeVisible();
+  const result = await request.post("/api/quote", { data: {} });
+  expect(result.status()).toBe(401);
+});

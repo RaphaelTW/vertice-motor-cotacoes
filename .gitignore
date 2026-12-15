@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+
+.vercel/
+test-results/
+playwright-report/
+output/
+tmp/
+.vercel
+docs/puppertino-reference.txt
