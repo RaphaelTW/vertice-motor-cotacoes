@@ -197,7 +197,6 @@ export function Workspace({
           >
             <Plus weight="bold" /> Nova negociação
           </button>
-          <div className="nav-caption">ESPAÇO DE TRABALHO</div>
           <nav aria-label="Menu principal">
             {menus.map(({ id, label, Icon }) => (
               <button

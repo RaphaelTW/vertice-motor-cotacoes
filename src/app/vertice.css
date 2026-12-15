@@ -2918,3 +2918,128 @@ body:has(.login-shell) .storage-notice {
     font-size: 12px;
   }
 }
+/* Blue frosted surfaces follow the active appearance tokens. */
+.welcome-card {
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface) 82%, #5ba6fa 18%),
+    color-mix(in srgb, var(--surface) 92%, #2671ed 8%)
+  );
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--line) 65%, #7bb7ff 35%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: 0 14px 38px #2671ed0b;
+}
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -25%;
+  background:
+    radial-gradient(ellipse at 20% 18%, #579dff35, transparent 55%),
+    radial-gradient(ellipse at 90% 90%, #59b9ef20, transparent 60%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.welcome-card h2 {
+  color: var(--ink);
+}
+.welcome-card p,
+.welcome-card .eyebrow {
+  color: var(--muted);
+}
+.welcome-symbol {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, #83baff 30%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px #2671ed10;
+}
+.welcome-card .p-button {
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.welcome-decoration {
+  border-color: #72aeff25;
+  box-shadow:
+    0 0 0 35px #579dff0d,
+    0 0 0 70px #579dff08;
+}
+.avatar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 30%, #2671ed 70%);
+  border: 1px solid #a7d7ff70;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.avatar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    #00bdeb99,
+    #2671edcc,
+    #5769e6b3,
+    #77caffaa,
+    #00bdeb99
+  );
+  filter: blur(5px);
+  pointer-events: none;
+}
+.sidebar-account .avatar::before {
+  animation: avatar-orbit 24s linear infinite;
+}
+.sidebar-account .avatar::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid #d7edff90;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: avatar-breathe 5s ease-in-out infinite;
+}
+@keyframes avatar-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes avatar-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+    box-shadow: inset 0 0 3px #acdfff20;
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: inset 0 0 10px #acdfff80;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-account .avatar::before,
+  .sidebar-account .avatar::after {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .welcome-card,
+  .welcome-symbol,
+  .welcome-card .p-button {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .avatar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
