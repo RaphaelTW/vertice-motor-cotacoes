@@ -102,8 +102,9 @@ export default function Manual() {
           serviço deve ficar somente no servidor.
         </li>
         <li>
-          Em Authentication, desabilite o cadastro público e crie os usuários de
-          teste. Defina o perfil administrador em <code>profiles.role</code>.
+          Configure ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME e ADMIN_PHONE no
+          arquivo local e execute <code>npm run create-admin</code>. Crie os
+          demais acessos em Ajustes. O cadastro público é bloqueado pelo banco.
         </li>
         <li>
           Execute <code>npm run seed</code> para importar as tabelas oficiais.
@@ -119,9 +120,8 @@ export default function Manual() {
         </li>
       </ol>
       <p>
-        O repositório contém os detalhes técnicos e as limitações atuais. O
-        ambiente só deve ser apresentado como entrega completa depois da conexão
-        e validação do login, banco e publicação.
+        O repositório contém os detalhes técnicos, as verificações executadas e
+        as limitações atuais.
       </p>
       <a href="/" className="text-link">
         Voltar ao Vértice →
