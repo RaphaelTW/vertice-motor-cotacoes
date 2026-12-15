@@ -185,10 +185,12 @@ export function Workspace({
       >
         <Brand />
         <div className="sidebar-scroll">
-          <div className="workspace-label">
-            <span className="status-dot" />
-            {lab ? "Laboratório de cotações" : "Seu espaço comercial"}
-          </div>
+          {lab && (
+            <div className="workspace-label">
+              <span className="status-dot" />
+              Laboratório de cotações
+            </div>
+          )}
           <button
             className={primary + " new-button"}
             onClick={() => setScreen("new")}
@@ -270,9 +272,6 @@ export function Workspace({
             >
               <List size={22} />
             </button>
-            <ShieldCheck size={19} />
-            <span>Seu espaço</span>
-            <span>/</span>
             <h1 className="navbar-title">{title}</h1>
           </div>
           <div className="topbar-actions">

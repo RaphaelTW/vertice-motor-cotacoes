@@ -2855,16 +2855,31 @@ body:has(.login-shell) .storage-notice {
   margin: 22px 0;
 }
 .login-story .protection-card {
-  background: linear-gradient(135deg, #00bdeb, #1975f4 50%, #1737cc);
-  color: #fff;
-  box-shadow: 0 16px 38px #2671ed25;
-  border: 1px solid #ffffff80;
+  background: linear-gradient(130deg, #ffffff80, #eef6ff38);
+  color: #294769;
+  box-shadow: 0 20px 50px #31558818;
+  border: 1px solid #ffffffb0;
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
 }
 .login-story .protection-card > strong,
 .login-story .protection-card .eyebrow,
 .login-story .art-icon,
 .login-story .art-bottom {
-  color: #fff;
+  color: #294769;
+}
+.login-story .orb-one {
+  background: radial-gradient(circle at 30% 30%, #72b8fa, #8ebef375);
+  filter: blur(12px);
+}
+.login-story .orb-two {
+  width: 190px;
+  height: 190px;
+  background: radial-gradient(circle, #86d5b3, #a9ddc940);
+  filter: blur(16px);
+}
+.catalog-editor {
+  margin-bottom: 24px;
 }
 .login-story .floating-pill {
   background: #fff;
