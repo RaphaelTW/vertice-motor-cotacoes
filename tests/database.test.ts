@@ -6,7 +6,7 @@ test("PostgreSQL: isolamento por vendedor, perfil seguro, transação e snapshot
   const db = new PGlite();
   try {
     await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
-create schema auth;create table auth.users(id uuid primary key,raw_user_meta_data jsonb default '{}');
+create schema auth;create table auth.users(id uuid primary key,raw_user_meta_data jsonb default '{}',raw_app_meta_data jsonb default '{}');
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth to authenticated;grant execute on function auth.uid() to authenticated;`);
     await db.exec(
@@ -15,7 +15,7 @@ grant usage on schema auth to authenticated;grant execute on function auth.uid()
     const seller1 = "11111111-1111-4111-8111-111111111111",
       seller2 = "22222222-2222-4222-8222-222222222222";
     await db.query(
-      `insert into auth.users(id,raw_user_meta_data) values($1,'{"name":"Vendedor 1","role":"admin"}'),($2,'{"name":"Vendedor 2"}')`,
+      `insert into auth.users(id,raw_user_meta_data,raw_app_meta_data) values($1,'{"name":"Vendedor 1","role":"admin"}','{"vertice_provisioned":true}'),($2,'{"name":"Vendedor 2"}','{"vertice_provisioned":true}')`,
       [seller1, seller2],
     );
     assert.equal(
@@ -37,6 +37,15 @@ grant usage on schema auth to authenticated;grant execute on function auth.uid()
       ],
     );
     const id = result.rows[0].quote.id;
+    await db.exec("reset role;");
+    await assert.rejects(
+      () =>
+        db.query(
+          "insert into auth.users(id,raw_user_meta_data) values('99999999-9999-4999-8999-999999999999','{\"role\":\"admin\"}')",
+        ),
+      /Cadastro exclusivo/,
+    );
+    await db.exec("set role service_role;");
     assert.equal(
       (await db.query<{ n: number }>("select count(*)::int as n from deals"))
         .rows[0].n,

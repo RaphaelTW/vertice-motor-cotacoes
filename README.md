@@ -4,7 +4,7 @@ Proteção veicular com interface inspirada no iOS, construída com Next.js, Typ
 
 [Aplicativo publicado](https://vertice-motor-cotacoes.vercel.app) · [Manual ilustrado](https://vertice-motor-cotacoes.vercel.app/manual) · [Laboratório](https://vertice-motor-cotacoes.vercel.app/laboratorio) · [Classes Puppertino](https://vertice-motor-cotacoes.vercel.app/design-system)
 
-**Estado da entrega:** motor e laboratório validados localmente. O espaço comercial tem integração implementada, mas precisa de um projeto Supabase configurado e de validação com credenciais reais. Não apresentar como entrega completa antes dessa etapa.
+**Estado da entrega:** publicado e conectado ao Supabase Free. Validados login de administrador e vendedor, cálculo no servidor, gravação, proposta pública com WhatsApp, layout móvel e permissões. Os dez casos oficiais passam ao centavo.
 
 ## Rodar localmente
 
@@ -22,7 +22,7 @@ Abra http://localhost:3000. Sem variáveis, a tela inicial explica a configuraç
 1. Crie um projeto no plano Free.
 2. Execute `supabase/migrations/001_initial.sql` no SQL Editor.
 3. Copie `.env.example` para `.env.local` e preencha URL, chave pública e service role. Nunca publique a chave service role nem use prefixo NEXT_PUBLIC nela.
-4. Em Authentication, desabilite o cadastro público. Crie o primeiro usuário pelo painel e defina nome, telefone e `role = admin` na tabela `profiles`. O telefone deve incluir país e DDD para o WhatsApp.
+4. Configure ADMIN_EMAIL, ADMIN_PASSWORD (mínimo 12 caracteres), ADMIN_NAME e ADMIN_PHONE no arquivo local e execute `npm run create-admin`. O cadastro é protegido por um trigger: somente acessos provisionados pela API administrativa são aceitos. O telefone deve incluir país e DDD.
 5. Execute `npm run seed` para importar as tabelas oficiais. Alternativamente, o primeiro administrador pode usar o botão de importação da interface.
 6. Entre no aplicativo. Em Ajustes, crie um usuário vendedor com senha de no mínimo 12 caracteres. Compartilhe os acessos de avaliação em campo privado, nunca no repositório.
 7. Valide que o vendedor só enxerga as próprias negociações, não altera o catálogo e não acessa a gestão de usuários. Teste a proposta em aba anônima.

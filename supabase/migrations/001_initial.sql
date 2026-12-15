@@ -4,7 +4,9 @@ create table public.profiles (
  name text not null default '', phone text not null default '',
  role text not null default 'seller' check (role in ('admin','seller'))
 );
-create function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$ begin insert into profiles(id,name) values(new.id,coalesce(new.raw_user_meta_data->>'name','')); return new; end; $$;
+create function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$ begin
+ if coalesce(new.raw_app_meta_data->>'vertice_provisioned','false')<>'true' then raise exception 'Cadastro exclusivo da equipe; solicite acesso ao administrador.'; end if;
+ insert into profiles(id,name) values(new.id,coalesce(new.raw_user_meta_data->>'name','')); return new; end; $$;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
 create function public.is_admin() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from profiles where id=auth.uid() and role='admin'); $$;
 create table public.catalog(id integer primary key check(id=1), data jsonb not null, updated_at timestamptz not null default now());

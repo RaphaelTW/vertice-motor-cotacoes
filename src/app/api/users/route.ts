@@ -60,6 +60,7 @@ export async function POST(request: Request) {
     password,
     email_confirm: true,
     user_metadata: { name },
+    app_metadata: { vertice_provisioned: true },
   });
   if (error || !data.user)
     return NextResponse.json(

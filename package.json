@@ -11,7 +11,8 @@
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
     "test:e2e": "playwright test",
     "format": "prettier --write src tests scripts *.ts *.json",
-    "format:check": "prettier --check src tests scripts *.ts *.json"
+    "format:check": "prettier --check src tests scripts *.ts *.json",
+    "create-admin": "tsx --env-file=.env.local scripts/create-admin.ts"
   },
   "dependencies": {
     "@codedgar/puppertino": "2.0.0",
