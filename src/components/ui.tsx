@@ -9,9 +9,13 @@ import {
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="Vértice início">
-      <span className="brand-mark">
-        <ShieldCheck size={26} weight="fill" />
-      </span>
+      <img
+        className="brand-logo"
+        src="/logo.png"
+        alt=""
+        width={48}
+        height={48}
+      />
       <span>
         <strong>
           vértice<span className="brand-dot">.</span>

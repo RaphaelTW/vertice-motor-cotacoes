@@ -78,3 +78,6 @@ Limitações: editor administrativo em JSON; sem auditoria e controle de concorr
 - [FIPE API v2](https://deividfortuna.github.io/fipe/v2/).
 
 Desenvolvido por Raphael com assistência do Codex. Os commits registram a coautoria da IA.
+
+O código de autoria deste projeto está licenciado sob a MIT, conforme LICENSE. Dependências, dados do desafio e demais materiais de terceiros conservam seus próprios direitos e condições.
+

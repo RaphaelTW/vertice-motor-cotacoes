@@ -10,7 +10,7 @@ import {
   Lightning,
 } from "@phosphor-icons/react";
 import { browserDb, configured } from "../lib/supabase";
-import { AppearancePicker } from "./appearance";
+import { version } from "../../package.json";
 import { Brand, Field, Notice, primary } from "./ui";
 export function Login() {
   const [busy, setBusy] = useState(false),
@@ -36,7 +36,7 @@ export function Login() {
     }
   }
   return (
-    <div className="login-shell">
+    <div className="login-shell p-light-mode">
       <header className="landing-top">
         <Brand />
         <a href="/manual" className="text-link">
@@ -156,10 +156,6 @@ export function Login() {
             </span>
             <ArrowRight />
           </a>
-          <div className="login-appearance">
-            <Sun size={18} />
-            <AppearancePicker />
-          </div>
           <p className="privacy-note">
             <LockKey size={13} /> Acesso protegido · Seus dados ficam na sua
             equipe
@@ -167,8 +163,10 @@ export function Login() {
         </section>
       </main>
       <footer className="landing-footer">
-        <span>© {new Date().getFullYear()} Vértice Proteção Veicular</span>
-        <span>Um caminho mais tranquilo.</span>
+        <span>
+          �Copyright � {new Date().getFullYear()} Vértice Proteção Veicular
+        </span>
+        <span>Vers�o {version}</span>
       </footer>
     </div>
   );
