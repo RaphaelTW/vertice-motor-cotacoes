@@ -6,6 +6,7 @@ import {
   parseAppearance,
   themeKey,
   type Appearance,
+  saveAppearance,
 } from "../lib/theme";
 
 const options = [
@@ -34,21 +35,17 @@ export function AppearancePicker() {
     sync();
     media.addEventListener("change", sync);
     window.addEventListener("storage", sync);
+    window.addEventListener("vertice-theme-change", sync);
     return () => {
       media.removeEventListener("change", sync);
       window.removeEventListener("storage", sync);
+      window.removeEventListener("vertice-theme-change", sync);
     };
   }, []);
 
   function change(value: Appearance) {
     setAppearance(value);
-    document.body.dataset.appearance = value;
-    applyAppearance(value);
-    try {
-      localStorage.setItem(themeKey, value);
-    } catch {
-      /* A escolha continua válida nesta aba. */
-    }
+    saveAppearance(value);
   }
 
   return (

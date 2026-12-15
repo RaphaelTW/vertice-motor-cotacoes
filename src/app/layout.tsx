@@ -1,3 +1,4 @@
+import { StorageNotice } from "../components/storage-notice";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "bootstrap/dist/css/bootstrap-grid.min.css";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="p-type p-auto-dark-mode" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
         {children}
+        <StorageNotice />
       </body>
     </html>
   );

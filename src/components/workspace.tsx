@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { ThemeToggle } from "./theme-toggle";
 import { version } from "../../package.json";
 import {
   House,
@@ -16,6 +17,7 @@ import {
   Flask,
   BookOpen,
   Users,
+  List,
 } from "@phosphor-icons/react";
 import { browserDb, configured } from "../lib/supabase";
 import { money, type Catalog, type QuoteInput } from "../lib/engine";
@@ -55,6 +57,20 @@ export function Workspace({
   cases?: { id: string; titulo: string; entrada: QuoteInput }[];
 }) {
   const lab = !!labCatalog;
+  const [sidebarClosed, setSidebarClosed] = useState(false);
+  useEffect(() => {
+    try {
+      setSidebarClosed(localStorage.getItem("vertice.sidebar-closed") === "1");
+    } catch {}
+  }, []);
+  function toggleSidebar() {
+    const next = !sidebarClosed;
+    setSidebarClosed(next);
+    try {
+      localStorage.setItem("vertice.sidebar-closed", next ? "1" : "0");
+    } catch {}
+  }
+
   const [screen, setScreen] = useState<Screen>("home"),
     [ready, setReady] = useState(lab || !configured()),
     [user, setUser] = useState<{ id: string; email?: string } | null>(null),
@@ -162,8 +178,11 @@ export function Workspace({
   );
   const won = deals.filter((d) => d.stage === "Venda").length;
   return (
-    <div className="app-shell">
-      <aside className="app-sidebar p-sidebar p-sidebar-touch p-sidebar-touch-compact">
+    <div className={"app-shell" + (sidebarClosed ? " sidebar-closed" : "")}>
+      <aside
+        id="workspace-sidebar"
+        className="app-sidebar p-sidebar p-sidebar-touch p-sidebar-touch-compact"
+      >
         <Brand />
         <div className="workspace-label">
           <span className="status-dot" />
@@ -236,6 +255,19 @@ export function Workspace({
       <div className="app-main">
         <header className="topbar">
           <div className="breadcrumbs">
+            <button
+              className="icon-button sidebar-toggle"
+              aria-label={
+                sidebarClosed
+                  ? "Expandir menu lateral"
+                  : "Recolher menu lateral"
+              }
+              aria-expanded={!sidebarClosed}
+              aria-controls="workspace-sidebar"
+              onClick={toggleSidebar}
+            >
+              <List size={22} />
+            </button>
             <ShieldCheck size={19} />
             <span>Seu espaço</span>
             <span>/</span>
@@ -247,13 +279,7 @@ export function Workspace({
                 <Flask /> Laboratório
               </span>
             )}
-            <button
-              className="icon-button"
-              aria-label="Configurar aparência"
-              onClick={() => setScreen("settings")}
-            >
-              <Sun size={21} />
-            </button>
+            <ThemeToggle />
             <span className="avatar">
               {lab ? "L" : (profile?.name || "V")[0]}
             </span>

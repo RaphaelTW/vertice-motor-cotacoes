@@ -164,9 +164,9 @@ export function Login() {
       </main>
       <footer className="landing-footer">
         <span>
-          �Copyright � {new Date().getFullYear()} Vértice Proteção Veicular
+          Copyright © {new Date().getFullYear()} Vértice Proteção Veicular
         </span>
-        <span>Vers�o {version}</span>
+        <span>Versão {version}</span>
       </footer>
     </div>
   );

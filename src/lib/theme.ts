@@ -1,5 +1,13 @@
 export type Appearance = "auto" | "light" | "dark";
 export const themeKey = "vertice.appearance";
+export function saveAppearance(value: Appearance) {
+  document.body.dataset.appearance = value;
+  applyAppearance(value);
+  try {
+    localStorage.setItem(themeKey, value);
+  } catch {}
+  window.dispatchEvent(new Event("vertice-theme-change"));
+}
 export function parseAppearance(value: unknown): Appearance {
   return value === "light" || value === "dark" ? value : "auto";
 }
