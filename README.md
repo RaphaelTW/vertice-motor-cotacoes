@@ -49,7 +49,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-O teste do motor compara todos os campos esperados de P01–P10, incluindo serviços, adicionais, adesão, participação, faixas, vigência e seleção. Outros casos verificam entrada inválida, arredondamento de meio centavo, conflito configurado e adesão zero. O teste de navegador percorre cotação, cupom, prévia, temas, persistência, viewport de 390px, páginas públicas e bloqueio da API sem autenticação. Login e banco precisam de validação adicional no ambiente conectado.
+O teste do motor compara todos os campos esperados de P01–P10, incluindo serviços, adicionais, adesão, participação, faixas, vigência e seleção. Outros casos verificam entrada inválida, arredondamento de meio centavo, conflito configurado e adesão zero. Um teste PostgreSQL com PGlite executa a migração e confere RLS, isolamento por vendedor, bloqueio de escalada de perfil, permissões, transação e imutabilidade. O teste de navegador percorre cotação, cupom, prévia, temas, persistência, viewport de 390px, páginas públicas e bloqueio da API sem autenticação. Login e banco precisam de validação adicional no ambiente conectado.
 
 ## Usar
 

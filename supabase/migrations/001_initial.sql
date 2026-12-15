@@ -33,6 +33,12 @@ create policy catalog_admin_update on catalog for update to authenticated using(
 create policy quotes_read on quotes for select to authenticated using(owner_id=auth.uid() or is_admin());
 create policy deals_read on deals for select to authenticated using(owner_id=auth.uid() or is_admin());
 create policy deals_update on deals for update to authenticated using(owner_id=auth.uid() or is_admin()) with check(owner_id=auth.uid() or is_admin());
+grant usage on schema public to authenticated,service_role;
+grant select on public.profiles,public.catalog to authenticated;
+grant update on public.profiles,public.catalog to authenticated;
+grant insert on public.catalog to authenticated;
+grant all on public.profiles,public.catalog,public.quotes,public.deals to service_role;
+grant usage,select on all sequences in schema public to service_role;
 -- Quotes have no insert/update/delete policy. Only server-generated snapshots are accepted.
 revoke all on public.quotes from anon,authenticated;
 grant select on public.quotes to authenticated;
