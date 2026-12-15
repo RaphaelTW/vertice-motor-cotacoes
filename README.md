@@ -2,6 +2,8 @@
 
 Proteção veicular com interface inspirada no iOS, construída com Next.js, TypeScript, Puppertino 2.0 e Supabase. Temas claro, escuro e automático, fluxo responsivo, motor com as regras R1–R26 e manual ilustrado.
 
+[Aplicativo publicado](https://vertice-motor-cotacoes.vercel.app) · [Manual ilustrado](https://vertice-motor-cotacoes.vercel.app/manual) · [Laboratório](https://vertice-motor-cotacoes.vercel.app/laboratorio) · [Classes Puppertino](https://vertice-motor-cotacoes.vercel.app/design-system)
+
 **Estado da entrega:** motor e laboratório validados localmente. O espaço comercial tem integração implementada, mas precisa de um projeto Supabase configurado e de validação com credenciais reais. Não apresentar como entrega completa antes dessa etapa.
 
 ## Rodar localmente
