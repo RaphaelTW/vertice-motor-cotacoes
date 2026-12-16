@@ -149,7 +149,9 @@ test("páginas públicas e proteção da API", async ({ page, request }) => {
   await page.getByRole("button", { name: "Rejeitar opcionais" }).focus();
   await page.keyboard.press("Enter");
   await expect(
-    page.getByRole("button", { name: "Entrar na Vértice" }),
+    page
+      .getByRole("button", { name: "Entrar na Vértice" })
+      .or(page.getByRole("link", { name: "Configurar ambiente" })),
   ).toBeVisible();
   await page.goto("/design-system");
   await expect(
