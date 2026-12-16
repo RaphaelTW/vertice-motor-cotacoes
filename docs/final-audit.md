@@ -143,6 +143,7 @@ O manual público tem imagens atuais do laboratório, identificadas como tal em 
 | `npm audit --audit-level=low` | Zero vulnerabilidades |
 | `npm run lint` | Não existe script; não foi inventado |
 | GitHub Actions na `main` | Última execução consultada [aprovada](https://github.com/RaphaelTW/vertice-motor-cotacoes/actions/runs/49685495038) em `c6e5c2c` |
+| GitHub Actions na branch de auditoria | [Execução do push](https://github.com/RaphaelTW/vertice-motor-cotacoes/actions/runs/49693451528) e [execução da PR](https://github.com/RaphaelTW/vertice-motor-cotacoes/actions/runs/49693491121) aprovadas em `61cb3c8` |
 | Lighthouse e fluxo autenticado hospedado | Não executados; sem pontuações ou aprovações presumidas |
 
 **Arquivos alterados:** `src/lib/catalog-validation.ts`, `src/app/vertice.css`, `src/app/manual/page.tsx`, `src/components/catalog-editor.tsx`, `tests/catalog-validation.test.ts`, `tests/engine.test.ts`, `tests/database.test.ts`, `tests/e2e/flow.spec.ts`, `README.md`, `docs/architecture.md`, `package.json` e este relatório. **Migrations adicionais:** nenhuma. **Fontes oficiais alteradas:** nenhuma.
