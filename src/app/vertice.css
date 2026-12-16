@@ -1567,8 +1567,9 @@ a svg {
   gap: 30px;
   flex-direction: column;
 }
-.loading-screen progress {
-  width: 150px;
+.loading-screen .p-progress-indeterminate {
+  width: 188px;
+  --p-progress-accent: var(--accent);
 }
 .proposal-page {
   padding: 40px 20px;
@@ -2707,6 +2708,32 @@ body:has(.login-shell) {
 .privacy-center form {
   display: grid;
   gap: 12px;
+}
+.privacy-center form > .p-button {
+  justify-self: start;
+}
+.privacy-center .p-button-touch {
+  min-height: 36px;
+  height: auto;
+  padding: 8px 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.privacy-request-form {
+  max-width: 640px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--soft);
+}
+.privacy-center textarea.p-field-touch {
+  height: auto;
+  min-height: 88px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  resize: vertical;
 }
 .privacy-actions {
   display: flex;

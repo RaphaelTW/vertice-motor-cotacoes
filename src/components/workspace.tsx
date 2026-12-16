@@ -168,9 +168,11 @@ export function Workspace({
     return (
       <main className="loading-screen">
         <Brand />
-        <progress
-          className="p-progress p-progress-touch"
+        <div
+          className="p-progress-indeterminate p-progress-touch"
+          role="progressbar"
           aria-label="Carregando ambiente"
+          aria-valuetext="Preparando seu espaço de trabalho"
         />
       </main>
     );

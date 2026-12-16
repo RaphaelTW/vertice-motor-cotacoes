@@ -191,7 +191,7 @@ export function PrivacyCenter({
             de exclusão e anonimização passam por análise de retenção e
             integridade comercial; não apagam registros automaticamente.
           </p>
-          <form onSubmit={create}>
+          <form className="privacy-request-form" onSubmit={create}>
             <Select label="Tipo de solicitação" name="kind">
               {Object.entries(kinds).map(([value, label]) => (
                 <option value={value} key={value}>
@@ -202,16 +202,16 @@ export function PrivacyCenter({
             <label className="form-field">
               <span>Descreva sua solicitação</span>
               <textarea
-                className="p-field"
+                className="p-field p-field-touch"
                 name="description"
                 minLength={10}
                 maxLength={2000}
                 required
-                rows={4}
+                rows={3}
               />
             </label>
             <button className={primary} disabled={busy}>
-              Enviar solicitação
+              {busy ? "Enviando…" : "Enviar solicitação"}
             </button>
           </form>
           <div className="privacy-history-heading">
@@ -258,7 +258,7 @@ export function PrivacyCenter({
                   <label className="form-field">
                     <span>Resposta administrativa</span>
                     <textarea
-                      className="p-field"
+                      className="p-field p-field-touch"
                       name="admin_note"
                       minLength={10}
                       maxLength={1000}
