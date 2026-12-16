@@ -62,14 +62,15 @@ export function StorageNotice() {
       role="region"
       aria-label="Preferências de privacidade"
     >
-      <span className="cookie-symbol" aria-hidden="true">
-        <Cookie size={42} weight="duotone" />
-      </span>
-      <h2>Suas escolhas de privacidade</h2>
+      <header className="storage-notice-header">
+        <span className="cookie-symbol" aria-hidden="true">
+          <Cookie size={26} weight="duotone" />
+        </span>
+        <h2>Suas escolhas de privacidade</h2>
+      </header>
       <p>
-        Cookies de sessão são necessários para entrar e proteger sua conta. Tema
-        e menu são preferências opcionais e só serão salvos com sua autorização.
-        Rejeitar não impede o uso do Vértice.
+        Cookies mantêm seu acesso seguro. Tema e menu só são salvos com sua
+        autorização. Rejeitar opcionais não impede o uso do Vértice.
       </p>
       {customizing && (
         <fieldset className="consent-options">
