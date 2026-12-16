@@ -84,3 +84,20 @@ Limitações: editor administrativo em JSON; auditoria limitada às operações 
 Desenvolvido por Raphael com assistência do Codex. Os commits registram a coautoria da IA.
 
 O código de autoria deste projeto está licenciado sob a MIT, conforme LICENSE. Dependências, dados do desafio e demais materiais de terceiros conservam seus próprios direitos e condições.
+
+## Manual interativo com Rapha
+
+Em `/manual`, o botão **Iniciar tutorial** apresenta o Rapha e permite iniciar ou recusar o guia. O Driver.js 1.14 é importado sob demanda apenas nesta página. Não há CDN, chatbot, serviços externos ou telemetria.
+
+- `src/components/tutorial/tutorial-guide.tsx`: instância única, ciclo de vida, diálogos, foco e navegação.
+- `tutorial-avatar.tsx`: PNGs originais de `public/avatars`, com otimização do Next Image e proporções preservadas.
+- `tutorial-steps.ts`: onze etapas que apontam para atributos estáveis `data-tour` no manual existente. Elementos ausentes são filtrados antes de iniciar.
+- `tutorial.css`: cores do sistema, estilos Puppertino, responsividade e redução de movimento. Durante as etapas, o avatar integra o próprio balão para evitar sobreposição com o texto destacado.
+
+Estados: `idle` (pensando), `welcome` (apresentação), `guiding` (apontando) e `completed` (joinha). Cancelar volta a `idle`, sem mostrar conclusão. Escape encerra, setas navegam e o foco retorna ao início. Ao desmontar, a instância é destruída.
+
+**Privacidade:** progresso e conclusão ficam somente em memória, mesmo com consentimento; não há gravação de preferências do assistente, cookies, localStorage ou sessionStorage. Aceitar ou rejeitar os opcionais existentes não altera o funcionamento. Ao recarregar a página, o guia volta ao estado inicial.
+
+Para acrescentar uma etapa, identifique um trecho real do manual com `data-tour="manual-nome"` e acrescente título e descrição em `tutorial-steps.ts`. Evite conteúdo dinâmico ou HTML fornecido por usuários.
+
+Validação da versão 1.6.0: 36 testes do motor, banco e privacidade (incluindo P01–P10), quatro cenários Playwright específicos do tutorial, suíte E2E existente, tipagem e build de produção. Os cenários cobrem cancelamento, teclado/foco, conclusão, reinício, claro/escuro, desktop/mobile e ausência de persistência, inclusive com consentimento autorizado.

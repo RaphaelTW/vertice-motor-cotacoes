@@ -1,3 +1,11 @@
+# 1.6.0 — Manual interativo
+
+- Rapha com três avatares PNG e onze etapas Driver.js no manual existente.
+- Início voluntário, apresentação, navegação, cancelamento, conclusão e reinício.
+- Layout responsivo com cores do sistema, foco, teclado e redução de movimento.
+- Estado somente em memória, sem armazenamento opcional adicional.
+- Quatro cenários Playwright adicionados.
+
 # Histórico de versões — Vértice
 
 Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a `v1.5.0` têm tags no Git. A `v1.5.1` corrige a exposição de dados do cliente na serialização da proposta pública.

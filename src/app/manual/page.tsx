@@ -1,11 +1,13 @@
+import { TutorialGuide } from "../../components/tutorial/tutorial-guide";
 import { Brand } from "../../components/ui";
 export const metadata = { title: "Manual de uso | Vértice" };
 export default function Manual() {
   return (
     <main className="manual-page">
       <Brand />
+      <TutorialGuide />
       <span className="eyebrow">GUIA DO SEU ESPAÇO COMERCIAL</span>
-      <h1>
+      <h1 data-tour="manual-intro">
         Da conversa à proteção.
         <br />
         Um passo de cada vez.
@@ -16,28 +18,31 @@ export default function Manual() {
         negociações e emitir propostas, entre com o acesso da sua equipe.
       </p>
       <h2>1. Entre e comece uma negociação</h2>
-      <p>
+      <p data-tour="manual-access">
         Acesse a página inicial e informe o e-mail e a senha fornecidos pelo
-        administrador. Clique em <strong>Nova negociação</strong>, preencha
-        nome, celular com DDD, e-mail e escolha a base comercial.
+        administrador.
+      </p>
+      <p data-tour="manual-customer">
+        Clique em <strong>Nova negociação</strong>, preencha nome, celular com
+        DDD, e-mail e escolha a base comercial.
       </p>
       <img
         src="/manual/inicio-claro.png"
         alt="Visão geral do Vértice em tema claro"
       />
       <h2>2. Informe o veículo</h2>
-      <p>
+      <p data-tour="manual-vehicle">
         Preencha tipo, placa, marca, versão exata do modelo, ano e valor FIPE.
         Use os nomes da FIPE. Escolha o estado onde o veículo circula e a data
         da cotação. Clique em <strong>Encontrar proteção</strong>.
       </p>
-      <p>
+      <p data-tour="manual-fipe">
         O valor FIPE pode ser digitado manualmente. A busca opcional na API FIPE
         preenche marca, modelo, ano e preço atual. Se a API estiver
         indisponível, continue com o preenchimento manual.
       </p>
       <h2>3. Compare e personalize</h2>
-      <p>
+      <p data-tour="manual-plans">
         Confira mensalidade, participação e serviços. Escolha um plano, marque
         os adicionais oferecidos, aplique um cupom de 5%, 10% ou 15% e, se
         necessário, combine outra adesão. O desconto afeta somente a mensalidade
@@ -47,32 +52,32 @@ export default function Manual() {
         src="/manual/planos.png"
         alt="Comparação dos planos e valores oficiais da cotação P01"
       />
-      <p>
+      <p data-tour="manual-unavailable">
         O resultado fora da tabela também pode ser gravado. O motivo é
         preservado: modelo sem cobertura, ano não atendido, categoria sem faixa
         ou FIPE acima do teto.
       </p>
       <h2>4. Emita e compartilhe</h2>
-      <p>
+      <p data-tour="manual-issue">
         Confira a prévia e clique em <strong>Emitir e gerar link</strong>. A
         cotação recebe número sequencial e é salva com os valores daquele
         momento. Use <strong>Abrir proposta</strong> ou{" "}
         <strong>Copiar link</strong> para compartilhar.
       </p>
-      <p>
+      <p data-tour="manual-proposal">
         O link da proposta abre sem login, funciona no celular e permite
         imprimir ou salvar como PDF. A validade é a data da cotação mais sete
         dias. Se as condições mudarem, emita uma nova cotação.
       </p>
       <h2>5. Acompanhe pelo funil</h2>
-      <p>
+      <p data-tour="manual-pipeline">
         Em <strong>Negociações</strong>, mova a oportunidade pelo seletor de
         etapa: Novo lead, Cotação, Em negociação, Venda ou Perdida. Ao marcar
         Perdida, informe o motivo. Em <strong>Cotações</strong>, busque o
         cliente, o veículo ou o número para abrir uma proposta antiga.
       </p>
       <h2>6. Escolha a aparência</h2>
-      <p>
+      <p data-tour="manual-appearance">
         Abra <strong>Ajustes → Aparência</strong>. Claro e Escuro fixam o tema;
         Automático acompanha o sistema. A escolha é lembrada neste navegador
         somente após aceitar as preferências opcionais. No celular, use a barra
