@@ -9,7 +9,7 @@ import {
   Car,
   Lightning,
 } from "@phosphor-icons/react";
-import { browserDb, configured } from "../lib/supabase";
+import { configured } from "../lib/supabase";
 import { version } from "../../package.json";
 import { Brand, Field, Notice, primary } from "./ui";
 export function Login() {
@@ -21,11 +21,15 @@ export function Login() {
     setBusy(true);
     const f = new FormData(e.currentTarget);
     try {
-      const { error } = await browserDb().auth.signInWithPassword({
-        email: String(f.get("email")),
-        password: String(f.get("password")),
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: String(f.get("email")),
+          password: String(f.get("password")),
+        }),
       });
-      if (error) throw error;
+      if (!response.ok) throw new Error("Login recusado");
       window.location.reload();
     } catch {
       setError(

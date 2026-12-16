@@ -62,7 +62,7 @@ export function Proposal({
       <section className="vehicle-summary">
         <div>
           <small>PREPARADA PARA</small>
-          <strong>{customer.nome}</strong>
+          <strong>{customer.nome.split(" ")[0]}</strong>
         </div>
         <div>
           <small>VEÍCULO</small>
@@ -70,7 +70,7 @@ export function Proposal({
             {input.marca} {input.modelo}
           </strong>
           <span>
-            {input.ano_modelo} · {customer.placa} · {input.uf}
+            {input.ano_modelo} · {customer.placa.slice(0, 3)}•••• · {input.uf}
           </span>
         </div>
         <div>

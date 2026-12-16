@@ -1,0 +1,61 @@
+# Histórico de versões — Vértice
+
+Este arquivo relaciona **todos os 19 commits existentes até `2b08dc1`** com suas versões. As versões `v0.1.0` a `v1.4.1` têm tags no Git. A `v1.5.0` reúne os sete commits da branch `feat/lgpd-privacy-security`; ainda não foi publicada nem recebeu tag.
+
+## v1.5.0 — não publicada (2026-12-15)
+
+- `8149801` — `feat(security): add durable database controls and headers` — migration incremental com pedidos de privacidade, auditoria, rate limit no PostgreSQL, emissão idempotente, CSP com nonce e cabeçalhos de segurança.
+- `545f342` — `feat(quote): preserve idempotent snapshots and expire public links` — repetição de emissão retorna o resultado original; catálogo recebe revisão concorrente; proposta expirada é bloqueada no servidor e expõe menos dados pessoais.
+- `4f762ed` — `feat(security): protect login and team mutations` — login e alterações de usuários, negociações e pedidos de privacidade passam por APIs autorizadas e limitadas.
+- `08883cc` — `feat(privacy): gate optional storage with versioned consent` — tema e menu só persistem após consentimento versionado; rejeição limpa preferências opcionais e sincroniza abas.
+- `52f6890` — `feat(lgpd): add privacy center and legal pages` — central de privacidade em Ajustes, solicitações persistidas e páginas `/privacidade`, `/cookies` e `/termos`.
+- `29570c5` — `test(privacy): cover consent, access and database integrity` — testes de consentimento, RLS, auditoria, idempotência, proposta e fluxo de navegador; preservados os dez casos oficiais.
+- `2b08dc1` — `docs: explain privacy controls and deployment steps` — documentação de privacidade, segurança, migration, implantação e limites legais/operacionais.
+
+## v1.4.1 — 2026-12-15
+
+- `aaee4df` — `fix: match frosted login material and compact sidebar controls` — login com efeito fosco azul e verde; botões e ajuda da barra lateral compactados.
+
+## v1.4.0 — 2026-12-15
+
+- `41146a1` — `feat: apply adaptive blue glass surfaces and animated avatar` — superfícies de vidro azul adaptativas e avatar animado.
+
+## v1.3.1 — 2026-12-15
+
+- `64ada80` — `fix: space settings cards and restore frosted login artwork` — espaçamento dos cartões de Ajustes e restauração da arte fosca no login.
+
+## v1.3.0 — 2026-12-15
+
+- `af24639` — `feat: streamline page headings and keep sidebar sign-out accessible` — títulos de página simplificados e saída da conta acessível na barra lateral.
+
+## v1.2.0 — 2026-12-15
+
+- `1fe40c5` — `feat: add collapsible navigation and instant theme controls` — navegação recolhível, troca imediata de tema e aviso de armazenamento da versão anterior.
+
+## v1.1.0 — 2026-12-15
+
+- `5c6d539` — `feat: refresh branding and compact light login with MIT license` — identidade visual, logo, favicon, login claro responsivo e licença MIT.
+
+## v1.0.0 — 2026-12-15
+
+- `e2009dc` — `feat: show application version in settings` — número da versão exibido na tela Ajustes.
+
+## v0.2.1 — 2026-12-15
+
+- `37cccb2` — `docs: align installation guide with protected administrator provisioning` — guia de instalação alinhado ao provisionamento protegido do administrador.
+
+## v0.2.0 — 2026-12-15
+
+- `1994e4f` — `feat: connect production Supabase and secure team account provisioning` — integração com Supabase e criação protegida de acessos da equipe.
+
+## v0.1.2 — 2026-12-15
+
+- `3332475` — `docs: add production app and illustrated guide links` — links da aplicação publicada e do manual ilustrado.
+
+## v0.1.1 — 2026-12-15
+
+- `bad5c34` — `test: validate PostgreSQL policies and immutable quotation storage` — testes das políticas do PostgreSQL e da imutabilidade das cotações.
+
+## v0.1.0 — 2026-12-15
+
+- `2f99c19` — `feat: build Vertice quotation engine and responsive Puppertino workspace` — motor de cotações e espaço comercial responsivo com Puppertino.
