@@ -27,6 +27,8 @@ import { QuoteForm } from "./quote-form";
 import { AppearancePicker } from "./appearance";
 import { UserManager } from "./user-manager";
 import { CatalogEditor } from "./catalog-editor";
+import { PrivacyCenter } from "./privacy-center";
+import { readOptional, writeOptional } from "../lib/privacy-storage";
 import type { Snapshot } from "./proposal";
 type Screen = "home" | "funnel" | "new" | "history" | "settings";
 type Quote = {
@@ -59,16 +61,19 @@ export function Workspace({
   const lab = !!labCatalog;
   const [sidebarClosed, setSidebarClosed] = useState(false);
   useEffect(() => {
-    try {
-      setSidebarClosed(localStorage.getItem("vertice.sidebar-closed") === "1");
-    } catch {}
+    setSidebarClosed(readOptional("sidebar") === "1");
+    const sync = () => setSidebarClosed(readOptional("sidebar") === "1");
+    window.addEventListener("storage", sync);
+    window.addEventListener("vertice-privacy-change", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("vertice-privacy-change", sync);
+    };
   }, []);
   function toggleSidebar() {
     const next = !sidebarClosed;
     setSidebarClosed(next);
-    try {
-      localStorage.setItem("vertice.sidebar-closed", next ? "1" : "0");
-    } catch {}
+    writeOptional("sidebar", next ? "1" : "0");
   }
 
   const [screen, setScreen] = useState<Screen>("home"),
@@ -80,6 +85,7 @@ export function Workspace({
       phone: string;
     } | null>(null),
     [catalog, setCatalog] = useState<Catalog | null>(labCatalog ?? null),
+    [catalogRevision, setCatalogRevision] = useState(1),
     [quotes, setQuotes] = useState<Quote[]>([]),
     [deals, setDeals] = useState<Deal[]>([]),
     [error, setError] = useState(""),
@@ -123,11 +129,12 @@ export function Workspace({
         setUser(user);
         const [{ data: p }, { data: c, error: ce }] = await Promise.all([
           db.from("profiles").select("*").eq("id", user.id).single(),
-          db.from("catalog").select("data").eq("id", 1).maybeSingle(),
+          db.from("catalog").select("data,revision").eq("id", 1).maybeSingle(),
         ]);
         if (!active) return;
         setProfile(p);
         setCatalog(c?.data ?? null);
+        setCatalogRevision(c?.revision ?? 1);
         if (ce)
           setError(
             "Não foi possível carregar as tabelas. Confira a configuração do banco.",
@@ -149,11 +156,12 @@ export function Workspace({
       reason = window.prompt("Qual o motivo da perda?");
       if (!reason?.trim()) return;
     }
-    const { error } = await browserDb()
-      .from("deals")
-      .update({ stage, loss_reason: reason })
-      .eq("id", deal.id);
-    if (error) setError("Não foi possível atualizar a etapa.");
+    const response = await fetch("/api/deals", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: deal.id, stage, loss_reason: reason }),
+    });
+    if (!response.ok) setError("Não foi possível atualizar a etapa.");
     else await refresh();
   }
   if (!ready)
@@ -661,9 +669,17 @@ export function Workspace({
                       </li>
                     </ul>
                   </section>
+                  <PrivacyCenter lab={lab} admin={profile?.role === "admin"} />
                   {!lab && profile?.role === "admin" && (
                     <>
-                      <CatalogEditor catalog={catalog} onChange={setCatalog} />
+                      <CatalogEditor
+                        catalog={catalog}
+                        revision={catalogRevision}
+                        onChange={(next, revision) => {
+                          setCatalog(next);
+                          setCatalogRevision(revision);
+                        }}
+                      />
                       <UserManager />
                     </>
                   )}
