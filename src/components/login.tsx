@@ -49,9 +49,6 @@ export function Login() {
       </header>
       <main className="login-main">
         <section className="login-story">
-          <span className="eyebrow">
-            <span className="status-dot" /> SUA PRÓXIMA CONQUISTA COMEÇA AQUI
-          </span>
           <h1>
             Mais proteção.
             <br />

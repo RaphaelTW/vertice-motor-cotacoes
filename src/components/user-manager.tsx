@@ -48,34 +48,44 @@ export function UserManager() {
         desabilitado.
       </p>
       <form onSubmit={create}>
-        <div className="form-grid">
-          <Field label="Nome" name="name" required minLength={2} />
-          <Field
-            label="E-mail"
-            name="email"
-            type="email"
-            required
-            autoComplete="off"
-          />
-          <Field
-            label="WhatsApp com DDD"
-            name="phone"
-            type="tel"
-            required
-            placeholder="5511999999999"
-          />
-          <Field
-            label="Senha inicial (mínimo 12 caracteres)"
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            minLength={12}
-            required
-          />
-          <Select label="Perfil" name="role">
-            <option value="seller">Vendedor</option>
-            <option value="admin">Administrador</option>
-          </Select>
+        <div className="row g-3 user-fields">
+          <div className="col-12 col-md-6">
+            <Field label="Nome" name="name" required minLength={2} />
+          </div>
+          <div className="col-12 col-md-6">
+            <Field
+              label="E-mail"
+              name="email"
+              type="email"
+              required
+              autoComplete="off"
+            />
+          </div>
+          <div className="col-12 col-md-4">
+            <Field
+              label="WhatsApp com DDD"
+              name="phone"
+              type="tel"
+              required
+              placeholder="5511999999999"
+            />
+          </div>
+          <div className="col-12 col-md-4">
+            <Field
+              label="Senha inicial (mínimo 12 caracteres)"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              minLength={12}
+              required
+            />
+          </div>
+          <div className="col-12 col-md-4">
+            <Select label="Perfil" name="role">
+              <option value="seller">Vendedor</option>
+              <option value="admin">Administrador</option>
+            </Select>
+          </div>
         </div>
         <div className="form-actions">
           <button className={primary} disabled={busy}>
