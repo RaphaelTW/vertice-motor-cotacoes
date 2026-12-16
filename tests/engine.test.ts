@@ -70,3 +70,111 @@ test("Adesão pode ser zero sem alterar mensalidade", () => {
     assert.equal(r.planos[1].mensalidade_final_centavos, 32905);
   }
 });
+
+test("A virada de vigência do Sudeste ocorre em 30/09/2026", () => {
+  const reference = data.casos_de_conferencia.casos.find(
+    (c) => c.id === "P08",
+  )!;
+  const earlier = calculate(
+    { ...(reference.entrada as QuoteInput), data: "2026-09-29" },
+    catalog,
+  );
+  const later = calculate(
+    { ...(reference.entrada as QuoteInput), data: "2026-09-30" },
+    catalog,
+  );
+  assert.equal(earlier.status, "ok");
+  assert.equal(later.status, "ok");
+  if (earlier.status === "ok" && later.status === "ok") {
+    assert.equal(earlier.tabela, "sudeste-2026-09-18");
+    assert.equal(later.tabela, "sudeste-2026-09-30");
+  }
+});
+
+test("O centavo acima da primeira faixa entra na segunda", () => {
+  const reference = data.casos_de_conferencia.casos.find(
+    (c) => c.id === "P02",
+  )!;
+  const result = calculate(
+    { ...(reference.entrada as QuoteInput), valor_fipe_centavos: 1500001 },
+    catalog,
+  );
+  assert.equal(result.status, "ok");
+  if (result.status === "ok")
+    assert.deepEqual(result.faixa, [1500001, 2500000]);
+});
+
+test("Motocicleta acima do teto de R$ 80 mil fica fora da tabela", () => {
+  const reference = data.casos_de_conferencia.casos.find(
+    (c) => c.id === "P05",
+  )!;
+  const result = calculate(
+    { ...(reference.entrada as QuoteInput), valor_fipe_centavos: 8000001 },
+    catalog,
+  );
+  assert.equal(result.status, "fora_da_tabela");
+  if (result.status === "fora_da_tabela") {
+    assert.equal(result.motivo, "acima_do_teto");
+    assert.equal(result.teto_centavos, 8000000);
+  }
+});
+
+test("Base de uma regional dispensa UF e rejeita UF fora da base", () => {
+  const custom = structuredClone(catalog);
+  const reference = data.casos_de_conferencia.casos.find(
+    (c) => c.id === "P03",
+  )!;
+  custom.bases.find((b) => b.id === reference.entrada.base)!.regionais = [
+    "nordeste",
+  ];
+  const withoutUf = calculate(
+    { ...(reference.entrada as QuoteInput), uf: undefined },
+    custom,
+  );
+  assert.equal(withoutUf.status, "ok");
+  if (withoutUf.status === "ok") assert.equal(withoutUf.regional, "nordeste");
+  const wrongUf = calculate(
+    { ...(reference.entrada as QuoteInput), uf: "SP" },
+    custom,
+  );
+  assert.equal(wrongUf.status, "erro");
+  if (wrongUf.status === "erro")
+    assert.equal(wrongUf.codigo, "regional_fora_da_base");
+});
+
+test("Ano anterior ao mínimo da marca fica fora da tabela", () => {
+  const reference = data.casos_de_conferencia.casos.find(
+    (c) => c.id === "P02",
+  )!;
+  const result = calculate(
+    {
+      ...(reference.entrada as QuoteInput),
+      marca: "FORD",
+      modelo: "COURIER 1.3I/FURGÃO",
+      ano_modelo: 1992,
+    },
+    catalog,
+  );
+  assert.equal(result.status, "fora_da_tabela");
+  if (result.status === "fora_da_tabela") {
+    assert.equal(result.motivo, "ano_nao_coberto");
+    assert.equal(result.cobre_desde, 1993);
+  }
+});
+
+test("Categoria sem mensalidades sinaliza erro de configuração", () => {
+  const custom = structuredClone(catalog);
+  const reference = data.casos_de_conferencia.casos.find(
+    (c) => c.id === "P02",
+  )!;
+  const range = custom.tabelas
+    .find((t) => t.id === "sul-2026-09-30")!
+    .faixas.find(
+      (f) => f.categoria === "carro" && f.fipe_ate_centavos === 1500000,
+    )!;
+  range.mensalidades = {};
+  const result = calculate(reference.entrada as QuoteInput, custom);
+  assert.equal(result.status, "erro");
+  if (result.status === "erro")
+    assert.equal(result.codigo, "sem_plano_na_faixa");
+});
