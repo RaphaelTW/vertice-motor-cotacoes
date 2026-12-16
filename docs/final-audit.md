@@ -1,5 +1,7 @@
 # Auditoria técnica e funcional pré-entrega — Vértice
 
+> **Atualização de 16/12/2026:** as pendências de autenticação por senha e de fluxo comercial descritas no corte histórico abaixo foram verificadas positivamente em produção. O checklist da entrega encontra-se em [conferência de entrega](delivery-check.md), e o novo [manual ilustrado](../MANUAL.md) contém capturas da sessão autenticada. O texto original foi preservado como histórico.
+
 **Corte:** 15/12/2026, horário de São Paulo. **Base:** `origin/main` em `c6e5c2c` (v1.5.1). **Correções:** branch `chore/final-audit`. **Produção:** [vertice-motor-cotacoes.vercel.app](https://vertice-motor-cotacoes.vercel.app). **Fonte de requisitos:** manual oficial *Teste Motor de Cotações* (páginas 2–8), `docs/playbook.md` e `data/dados.json`.
 
 Esta auditoria leu o manual oficial, as regras, o catálogo, a documentação, as migrations, os testes, o histórico Git e a configuração de publicação. Os testes locais usaram uma worktree isolada. As consultas desta auditoria à produção foram somente de leitura. **No corte inicial**, as correções ainda não estavam publicadas e nenhum merge, deploy ou alteração no banco de produção tinha sido feito. A atualização após a publicação está no fim do documento.

@@ -61,7 +61,7 @@ O teste do motor compara todos os campos esperados de P01–P10, incluindo servi
 
 Entre → Nova negociação → Cliente → Veículo → Compare e escolha → Emitir → Compartilhe o link → Atualize o funil.
 
-- [Manual ilustrado](docs/manual.md), também disponível em `/manual`.
+- [Manual ilustrado](MANUAL.md), também disponível em `/manual`.
 - [Arquitetura e limitações](docs/architecture.md).
 - `/design-system`: amostras de componentes e índice pesquisável de todas as classes do pacote Puppertino.
 - `docs/playbook.md`: regras oficiais do desafio.
@@ -84,4 +84,3 @@ Limitações: editor administrativo em JSON; auditoria limitada às operações 
 Desenvolvido por Raphael com assistência do Codex. Os commits registram a coautoria da IA.
 
 O código de autoria deste projeto está licenciado sob a MIT, conforme LICENSE. Dependências, dados do desafio e demais materiais de terceiros conservam seus próprios direitos e condições.
-
