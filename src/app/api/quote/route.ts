@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sessionDb, adminDb } from "../../../lib/server";
 import { calculate, type Catalog } from "../../../lib/engine";
+import { limitRequest, originError } from "../../../lib/security";
 const schema = z.object({
   input: z.object({
     data: z.string(),
@@ -40,12 +41,8 @@ export async function POST(request: Request) {
         { error: "Ambiente ainda não configurado." },
         { status: 401 },
       );
-    const origin = request.headers.get("origin");
-    if (origin && origin !== new URL(request.url).origin)
-      return NextResponse.json(
-        { error: "Origem não permitida." },
-        { status: 403 },
-      );
+    const origin = originError(request);
+    if (origin) return origin;
     const db = await sessionDb();
     const {
       data: { user },
@@ -62,6 +59,33 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     const { input, customer, save, request_id } = parsed.data;
+    if (save && !request_id)
+      return NextResponse.json(
+        { error: "Identificador da solicitação ausente." },
+        { status: 400 },
+      );
+    const limited = await limitRequest(
+      request,
+      save ? "quote-save" : "quote-calculate",
+      user.id,
+      save ? 12 : 60,
+      900,
+    );
+    if (limited) return limited;
+    const admin = save ? adminDb() : null;
+    if (save && request_id && admin) {
+      const { data: existing, error: existingError } = await admin
+        .from("quotes")
+        .select("id,number,public_token,snapshot")
+        .eq("request_id", request_id)
+        .eq("owner_id", user.id)
+        .maybeSingle();
+      if (existingError) throw existingError;
+      if (existing) {
+        const { snapshot, ...quote } = existing;
+        return NextResponse.json({ result: snapshot.result, quote });
+      }
+    }
     const { data: catalog, error } = await db
       .from("catalog")
       .select("data")
@@ -71,19 +95,6 @@ export async function POST(request: Request) {
     const result = calculate(input, catalog.data as Catalog);
     if (result.status === "erro") return NextResponse.json({ result });
     if (!save) return NextResponse.json({ result });
-    if (!request_id)
-      return NextResponse.json(
-        { error: "Identificador da solicitação ausente." },
-        { status: 400 },
-      );
-    const admin = adminDb();
-    const { data: existing } = await admin
-      .from("quotes")
-      .select("id,number,public_token")
-      .eq("request_id", request_id)
-      .eq("owner_id", user.id)
-      .maybeSingle();
-    if (existing) return NextResponse.json({ result, quote: existing });
     const { data: profile } = await db
       .from("profiles")
       .select("name,phone")
@@ -99,18 +110,19 @@ export async function POST(request: Request) {
       },
       created_at: new Date().toISOString(),
     };
-    const { data: quote, error: writeError } = await admin.rpc("create_quote", {
-      p_owner: user.id,
-      p_snapshot: snapshot,
-      p_request: request_id,
-    });
-    if (writeError) throw writeError;
-    return NextResponse.json({ result, quote });
-  } catch (error) {
-    console.error(
-      "Quote operation failed:",
-      error instanceof Error ? error.message : "database error",
+    const { data: quote, error: writeError } = await admin!.rpc(
+      "create_quote",
+      {
+        p_owner: user.id,
+        p_snapshot: snapshot,
+        p_request: request_id,
+      },
     );
+    if (writeError) throw writeError;
+    const { snapshot: stored, ...publicQuote } = quote;
+    return NextResponse.json({ result: stored.result, quote: publicQuote });
+  } catch (error) {
+    console.error("Quote operation failed");
     return NextResponse.json(
       {
         error:
