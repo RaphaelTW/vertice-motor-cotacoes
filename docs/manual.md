@@ -1,5 +1,7 @@
 # Manual de uso — Vértice
 
+Em **Ajustes → Privacidade e proteção de dados**, consulte ou altere preferências opcionais, revogue a autorização, limpe as preferências e registre pedidos de acesso, correção, exclusão ou anonimização. Administradores tratam e respondem esses pedidos. Consulte `/privacidade`, `/cookies` e `/termos`. A rejeição das preferências não impede o acesso nem as cotações.
+
 O manual ilustrado também está disponível na rota `/manual` do aplicativo.
 
 1. Entre com o e-mail e senha criados pelo administrador.

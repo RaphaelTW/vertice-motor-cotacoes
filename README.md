@@ -1,5 +1,7 @@
 # Vértice — Motor de cotações
 
+> **Atualização de privacidade:** esta branch adiciona consentimento opcional, central de privacidade, auditoria e endurecimento de segurança. Antes de publicar o código, execute `supabase/migrations/003_privacy_security.sql` no Supabase existente. Consulte [privacidade](docs/privacy.md) e [segurança](docs/security.md). O projeto é uma avaliação técnica; uso comercial exige identificação do controlador e validação jurídica/operacional.
+
 Proteção veicular com interface inspirada no iOS, construída com Next.js, TypeScript, Puppertino 2.0 e Supabase. Temas claro, escuro e automático, fluxo responsivo, motor com as regras R1–R26 e manual ilustrado.
 
 [Aplicativo publicado](https://vertice-motor-cotacoes.vercel.app) · [Manual ilustrado](https://vertice-motor-cotacoes.vercel.app/manual) · [Laboratório](https://vertice-motor-cotacoes.vercel.app/laboratorio) · [Classes Puppertino](https://vertice-motor-cotacoes.vercel.app/design-system)
@@ -20,7 +22,7 @@ Abra http://localhost:3000. Sem variáveis, a tela inicial explica a configuraç
 ## Conectar o Supabase gratuito
 
 1. Crie um projeto no plano Free.
-2. Execute `supabase/migrations/001_initial.sql` no SQL Editor.
+2. Execute `supabase/migrations/001_initial.sql`, `002_signup_guard.sql` e `003_privacy_security.sql` no SQL Editor, nessa ordem. Em um banco existente, aplique apenas a migration ainda pendente.
 3. Copie `.env.example` para `.env.local` e preencha URL, chave pública e service role. Nunca publique a chave service role nem use prefixo NEXT_PUBLIC nela.
 4. Configure ADMIN_EMAIL, ADMIN_PASSWORD (mínimo 12 caracteres), ADMIN_NAME e ADMIN_PHONE no arquivo local e execute `npm run create-admin`. O cadastro é protegido por um trigger: somente acessos provisionados pela API administrativa são aceitos. O telefone deve incluir país e DDD.
 5. Execute `npm run seed` para importar as tabelas oficiais. Alternativamente, o primeiro administrador pode usar o botão de importação da interface.
@@ -67,9 +69,9 @@ Entre → Nova negociação → Cliente → Veículo → Compare e escolha → E
 
 Dinheiro em centavos inteiros e arredondamento via BigInt. Tabela vigente pela data da cotação. Versão exata vence família; maior prefixo vence menor; desempate pela categoria. O catálogo fica em JSONB para preservar o formato oficial; o editor administrativo trabalha por seção, em JSON validado. O banco armazena as listas completas de veículos. O layout usa fontes do sistema, Phosphor e o CSS completo do Puppertino. As classes disponíveis ficam documentadas; variantes incompatíveis não são aplicadas simultaneamente.
 
-A consulta FIPE é opcional e mantém o preenchimento manual se houver limite ou falha na API. O laboratório é explicitamente identificado e não contém vendas, clientes ou indicadores fictícios. Temas usam localStorage apenas para preferência visual.
+A consulta FIPE é opcional e mantém o preenchimento manual se houver limite ou falha na API. O laboratório é explicitamente identificado e não contém vendas, clientes ou indicadores fictícios. Tema e menu só são persistidos após consentimento opcional.
 
-Limitações: editor administrativo em JSON; sem auditoria e controle de concorrência do catálogo; funil começa após emissão da cotação; histórico limitado aos 300 registros recentes; edição de perfis existentes pelo painel Supabase; sem recuperação de senha no app, assinatura eletrônica ou envio automático de mensagens. Veja os detalhes na arquitetura.
+Limitações: editor administrativo em JSON; auditoria limitada às operações da aplicação; funil começa após emissão da cotação; histórico limitado aos 300 registros recentes; edição de perfis existentes pelo painel Supabase; sem recuperação de senha no app, assinatura eletrônica, anonimização automática de snapshots ou envio automático de mensagens. Veja os detalhes na arquitetura e em `docs/privacy.md`.
 
 ## Referências e licença
 
