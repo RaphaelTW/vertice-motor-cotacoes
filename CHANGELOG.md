@@ -1,6 +1,11 @@
 # Histórico de versões — Vértice
 
-Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a `v1.4.1` têm tags no Git. A `v1.5.0` reúne a implementação de privacidade e segurança, a correção do teste E2E e a atualização do manual ilustrado.
+Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a `v1.5.0` têm tags no Git. A `v1.5.1` corrige a exposição de dados do cliente na serialização da proposta pública.
+
+## v1.5.1 — 2026-12-15
+
+- A proposta pública envia ao navegador apenas o primeiro nome e os três primeiros caracteres da placa do cliente. E-mail, celular, sobrenome e placa completa não entram no HTML nem no payload dos componentes.
+- Teste de regressão para os dados enviados à proposta. Validação local com proposta existente confirmou ausência dos dados do cliente e manutenção do contato do consultor.
 
 ## v1.5.0 — 2026-12-15
 

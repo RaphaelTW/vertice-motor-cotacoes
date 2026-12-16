@@ -14,12 +14,19 @@ export type Snapshot = {
   seller: { nome: string; celular: string };
   created_at: string;
 };
+export type ProposalSnapshot = Pick<Snapshot, "result" | "seller"> & {
+  input: Pick<
+    QuoteInput,
+    "marca" | "modelo" | "ano_modelo" | "uf" | "valor_fipe_centavos"
+  >;
+  customer: Pick<Snapshot["customer"], "nome" | "placa">;
+};
 export function Proposal({
   snapshot,
   number,
   preview = false,
 }: {
-  snapshot: Snapshot;
+  snapshot: ProposalSnapshot;
   number?: number;
   preview?: boolean;
 }) {

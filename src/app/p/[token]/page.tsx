@@ -3,6 +3,7 @@ import { adminDb } from "../../../lib/server";
 import { Proposal, type Snapshot } from "../../../components/proposal";
 import { Brand } from "../../../components/ui";
 import { proposalExpired } from "../../../lib/proposal-expiry";
+import { toPublicProposal } from "../../../lib/public-proposal";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Sua proposta | Vértice",
@@ -47,7 +48,7 @@ export default async function PublicProposal({
     );
   return (
     <main className="proposal-page">
-      <Proposal snapshot={snapshot} number={data.number} />
+      <Proposal snapshot={toPublicProposal(snapshot)} number={data.number} />
     </main>
   );
 }

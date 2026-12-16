@@ -14,6 +14,7 @@ import {
   writeOptional,
 } from "../src/lib/privacy-storage";
 import { proposalExpired } from "../src/lib/proposal-expiry";
+import { toPublicProposal } from "../src/lib/public-proposal";
 import type { Snapshot } from "../src/components/proposal";
 
 test("preferências opcionais só persistem com autorização vigente", () => {
@@ -117,4 +118,37 @@ test("a proposta deixa de ser pública após sete dias", () => {
   const snapshot = { input: { data: "2026-12-01" } } as Snapshot;
   assert.equal(proposalExpired(snapshot, "2026-12-08"), false);
   assert.equal(proposalExpired(snapshot, "2026-12-09"), true);
+});
+
+test("a proposta pública não serializa contato e placa completos do cliente", () => {
+  const snapshot = {
+    input: {
+      marca: "Hyundai",
+      modelo: "Creta",
+      base: "interna",
+      data: "2026-12-15",
+    },
+    customer: {
+      nome: "Maria Silva",
+      email: "maria@example.com",
+      celular: "11987654321",
+      placa: "ABC1234",
+    },
+    result: { status: "ok" },
+    seller: { nome: "Consultor", celular: "11911112222" },
+    created_at: "2026-12-15",
+  } as Snapshot;
+  const publicSnapshot = toPublicProposal(snapshot);
+  assert.deepEqual(publicSnapshot.customer, { nome: "Maria", placa: "ABC" });
+  const serialized = JSON.stringify(publicSnapshot);
+  for (const value of [
+    "Silva",
+    "maria@example.com",
+    "11987654321",
+    "ABC1234",
+    "interna",
+    "2026-12-15",
+  ])
+    assert.equal(serialized.includes(value), false);
+  assert.equal(serialized.includes("11911112222"), true);
 });
