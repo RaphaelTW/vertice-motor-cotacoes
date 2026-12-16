@@ -1,6 +1,6 @@
 # Arquitetura e decisões
 
-> A evolução de privacidade e segurança nesta branch está descrita em `docs/privacy.md`, `docs/security.md` e na migration `supabase/migrations/003_privacy_security.sql`. O consentimento opcional não é base genérica para o tratamento dos dados comerciais.
+> As medidas de privacidade e segurança da versão publicada estão descritas em `docs/privacy.md`, `docs/security.md` e na migration `supabase/migrations/003_privacy_security.sql`. O consentimento opcional não é base genérica para o tratamento dos dados comerciais.
 
 Next.js App Router, TypeScript, React, Puppertino 2.0, Phosphor e Supabase. Importamos o pacote completo do Puppertino; `/design-system` contém o índice de todas as classes do CSS instalado. As variantes mutuamente exclusivas não são aplicadas simultaneamente ao fluxo de vendas. CSS complementar compõe a marca, os cartões e os pontos de quebra. Fontes do sistema, sem distribuir fontes proprietárias da Apple.
 
@@ -12,7 +12,7 @@ Autenticação real com Supabase Auth e cookies via `@supabase/ssr`. O proxy ren
 
 Propostas públicas usam UUID aleatório como capacidade de leitura. Não há listagem pública nem acesso anônimo direto às tabelas. A rota busca apenas a proposta daquele token, marca a resposta como `no-store` e `noindex` e evita enviar o token como Referer. Trate o link como informação compartilhável com o cliente.
 
-Para simplificar a implantação do desafio, o catálogo oficial fica em um registro JSONB validado pelo editor administrativo. Isso preserva o formato fornecido e importa também as listas completas de veículos. A edição é por seção em JSON; uma evolução natural é normalizar entidades e oferecer formulários individuais, histórico de revisões e controle de concorrência otimista. Na versão atual, alterações concorrentes do catálogo podem sobrescrever a revisão anterior.
+Para simplificar a implantação do desafio, o catálogo oficial fica em um registro JSONB validado pelo editor administrativo. Isso preserva o formato fornecido e importa também as listas completas de veículos. A edição é por seção em JSON, com comparação da revisão anterior para recusar salvamentos concorrentes. Uma evolução natural é normalizar entidades e oferecer formulários individuais e histórico de revisões.
 
 Consulta FIPE opcional, com timeout e preenchimento manual preservado. A FIPE retorna valores atuais; para reproduzir uma data histórica, informe o valor correto manualmente. Tema automático/claro/escuro com persistência opcional após consentimento e sincronização entre abas; dados pessoais do laboratório não são gravados em localStorage. Sem service worker para evitar cache indevido de propostas.
 

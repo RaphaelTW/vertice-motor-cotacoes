@@ -1729,7 +1729,7 @@ a svg {
   border-radius: 14px;
   overflow: auto;
 }
-.manual-page img {
+.manual-page img:not(.brand-logo) {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 15px;

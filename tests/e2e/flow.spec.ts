@@ -168,3 +168,25 @@ test("páginas públicas e proteção da API", async ({ page, request }) => {
   const result = await request.post("/api/quote", { data: {} });
   expect(result.status()).toBe(401);
 });
+
+test("manual e documentos públicos não alargam a tela do celular", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of [
+    "/manual",
+    "/privacidade",
+    "/cookies",
+    "/termos",
+    "/design-system",
+  ]) {
+    await page.goto(route);
+    await expect(page.locator(".manual-page .brand-logo")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+      route,
+    ).toBeTruthy();
+  }
+});

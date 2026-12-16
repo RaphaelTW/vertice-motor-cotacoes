@@ -1,6 +1,6 @@
 # Vértice — Motor de cotações
 
-> **Atualização de privacidade:** esta branch adiciona consentimento opcional, central de privacidade, auditoria e endurecimento de segurança. Antes de publicar o código, execute `supabase/migrations/003_privacy_security.sql` no Supabase existente. Consulte [privacidade](docs/privacy.md) e [segurança](docs/security.md). O projeto é uma avaliação técnica; uso comercial exige identificação do controlador e validação jurídica/operacional.
+> **Privacidade:** a versão publicada inclui consentimento opcional, central de privacidade, auditoria e proteções adicionais. As migrations 001–003 já estão aplicadas no ambiente publicado; em uma instalação nova, execute-as na ordem indicada abaixo. Consulte [privacidade](docs/privacy.md) e [segurança](docs/security.md). O projeto é uma avaliação técnica; uso comercial exige identificação do controlador e validação jurídica/operacional.
 
 Proteção veicular com interface inspirada no iOS, construída com Next.js, TypeScript, Puppertino 2.0 e Supabase. Temas claro, escuro e automático, fluxo responsivo, motor com as regras R1–R26 e manual ilustrado.
 
@@ -49,11 +49,13 @@ Faça o deploy após configurar as variáveis. As variáveis NEXT_PUBLIC são in
 npm test
 npm run build
 npm run typecheck
+npm run format:check
 npx playwright install chromium
 npm run test:e2e
+npm audit
 ```
 
-O teste do motor compara todos os campos esperados de P01–P10, incluindo serviços, adicionais, adesão, participação, faixas, vigência e seleção. Outros casos verificam entrada inválida, arredondamento de meio centavo, conflito configurado e adesão zero. Um teste PostgreSQL com PGlite executa a migração e confere RLS, isolamento por vendedor, bloqueio de escalada de perfil, permissões, transação e imutabilidade. O teste de navegador percorre cotação, cupom, prévia, temas, persistência, viewport de 390px, páginas públicas e bloqueio da API sem autenticação. Login e banco precisam de validação adicional no ambiente conectado.
+O teste do motor compara todos os campos esperados de P01–P10, incluindo serviços, adicionais, adesão, participação, faixas, vigência e seleção. Outros casos verificam entrada inválida, arredondamento de meio centavo, conflito configurado e adesão zero. Um teste PostgreSQL com PGlite executa a migração e confere RLS, isolamento por vendedor, bloqueio de escalada de perfil, permissões, transação e imutabilidade. O teste de navegador percorre cotação, cupom, prévia, temas, persistência, viewport de 390px, páginas públicas e bloqueio da API sem autenticação. Consulte [a auditoria final](docs/final-audit.md) para distinguir os testes locais das verificações concluídas no ambiente publicado.
 
 ## Usar
 

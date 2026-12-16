@@ -96,9 +96,8 @@ export function CatalogEditor({
       </button>
       {message && <Notice>{message}</Notice>}
       <p className="muted">
-        Usuários e perfis: crie acessos no painel Supabase Authentication e
-        defina o perfil na tabela profiles. O cadastro público fica
-        desabilitado.
+        Usuários e perfis: crie os acessos em Ajustes, na seção de usuários. O
+        cadastro público fica desabilitado.
       </p>
     </section>
   );

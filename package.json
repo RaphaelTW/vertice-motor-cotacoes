@@ -10,8 +10,8 @@
     "test": "tsx --test tests/*.test.ts",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
     "test:e2e": "playwright test",
-    "format": "prettier --write src tests scripts *.ts *.json",
-    "format:check": "prettier --check src tests scripts *.ts *.json",
+    "format": "prettier --write src tests scripts *.ts *.json --end-of-line auto",
+    "format:check": "prettier --check src tests scripts *.ts *.json --end-of-line auto",
     "create-admin": "tsx --env-file=.env.local scripts/create-admin.ts"
   },
   "dependencies": {
