@@ -2,6 +2,11 @@
 
 Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a `v1.5.0` têm tags no Git. A `v1.5.1` corrige a exposição de dados do cliente na serialização da proposta pública.
 
+## v1.5.3 — 2026-12-15
+
+- O índice público do Design System deixa de alargar a página de 320 px para 346 px. Os cartões agora podem encolher dentro da grade sem afetar a disposição em telas maiores.
+- O teste de navegador verifica manual, políticas e Design System em 320 e 390 px.
+
 ## v1.5.2 — 2026-12-15
 
 - `8173984` — `fix(catalog): reject invalid pricing configurations` — impede participação sem taxa, faixas de preço sobrepostas e planos sem composição regional; amplia os testes de regras e de persistência.

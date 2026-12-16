@@ -172,21 +172,23 @@ test("páginas públicas e proteção da API", async ({ page, request }) => {
 test("manual e documentos públicos não alargam a tela do celular", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const route of [
-    "/manual",
-    "/privacidade",
-    "/cookies",
-    "/termos",
-    "/design-system",
-  ]) {
-    await page.goto(route);
-    await expect(page.locator(".manual-page .brand-logo")).toBeVisible();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
-      ),
-      route,
-    ).toBeTruthy();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of [
+      "/manual",
+      "/privacidade",
+      "/cookies",
+      "/termos",
+      "/design-system",
+    ]) {
+      await page.goto(route);
+      await expect(page.locator(".manual-page .brand-logo")).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+        `${width}px ${route}`,
+      ).toBeTruthy();
+    }
   }
 });
