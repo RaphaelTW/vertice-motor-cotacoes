@@ -4,7 +4,7 @@ Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a
 
 ## v1.5.3 — 2026-12-15
 
-- O índice público do Design System deixa de alargar a página de 320 px para 346 px. Os cartões agora podem encolher dentro da grade sem afetar a disposição em telas maiores.
+- `3c82a28` — `fix(ui): contain design system cards on narrow screens` — o índice público deixa de alargar a página de 320 px para 346 px. Os cartões agora podem encolher dentro da grade sem afetar a disposição em telas maiores.
 - O teste de navegador verifica manual, políticas e Design System em 320 e 390 px.
 
 ## v1.5.2 — 2026-12-15
@@ -13,6 +13,7 @@ Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a
 - `a050743` — `fix(ui): repair mobile documents and update setup guidance` — elimina rolagem horizontal no manual e nos documentos públicos, atualiza orientações administrativas e de instalação e estabiliza a verificação de formatação no Windows.
 - `61cb3c8` e `5c9c396` — `docs(audit)` — registram a auditoria pré-entrega, a matriz R1–R26, os casos oficiais e o resultado do CI remoto.
 - `c65f837` — merge da PR #2 na `main`, com os testes locais e o GitHub Actions aprovados. Nenhuma migration adicional foi necessária.
+- `75a56ab` — `chore(release): prepare v1.5.2 audit fixes` — atualiza `package.json`, lockfile e este histórico para a primeira publicação das correções.
 
 ## v1.5.1 — 2026-12-15
 

@@ -2,7 +2,7 @@
 
 **Corte:** 15/12/2026, horário de São Paulo. **Base:** `origin/main` em `c6e5c2c` (v1.5.1). **Correções:** branch `chore/final-audit`. **Produção:** [vertice-motor-cotacoes.vercel.app](https://vertice-motor-cotacoes.vercel.app). **Fonte de requisitos:** manual oficial *Teste Motor de Cotações* (páginas 2–8), `docs/playbook.md` e `data/dados.json`.
 
-Esta auditoria leu o manual oficial, as regras, o catálogo, a documentação, as migrations, os testes, o histórico Git e a configuração de publicação. Os testes locais usaram uma worktree isolada. As consultas desta auditoria à produção foram somente de leitura. As correções desta branch **não estão publicadas**; nenhum merge, deploy ou alteração no banco de produção foi feito aqui.
+Esta auditoria leu o manual oficial, as regras, o catálogo, a documentação, as migrations, os testes, o histórico Git e a configuração de publicação. Os testes locais usaram uma worktree isolada. As consultas desta auditoria à produção foram somente de leitura. **No corte inicial**, as correções ainda não estavam publicadas e nenhum merge, deploy ou alteração no banco de produção tinha sido feito. A atualização após a publicação está no fim do documento.
 
 **Legenda:** A = aprovado com a evidência indicada; P = parcialmente atendido ou validado apenas em parte; NV = não verificado; R = reprovado na versão publicada. Um teste local do laboratório não equivale a um teste do fluxo autenticado.
 
@@ -114,7 +114,7 @@ A FIPE v2 respondeu a uma sequência de leitura de marcas, modelos, anos e preç
 - `localStorage` de preferências está centralizado em `src/lib/privacy-storage.ts`. Os testes E2E confirmaram que rejeitar ou revogar não deixa preferência opcional, que o tema temporário volta ao automático após recarregar e que a escolha anterior é salva quando o usuário aceita. Não foram encontrados `sessionStorage`, IndexedDB, Cache Storage, service worker ou analytics no código da aplicação.
 - Não houve teste destrutivo, de carga, tentativa de SQL injection em produção nem alteração de usuários, catálogo ou cotações hospedadas nesta auditoria. Sem credenciais de teste, não foi possível repetir chamadas diretas autenticadas de vendedor contra APIs administrativas nem comprovar login por senha.
 
-**Riscos residuais:** a versão publicada ainda não contém a validação reforçada do catálogo nem a correção de overflow. O controle de taxa depende do comportamento do endereço IP encaminhado pelo proxy. O link da proposta é uma capacidade de leitura: quem o recebe vê a proposta minimizada até a expiração. Pedidos de privacidade não apagam automaticamente snapshots imutáveis; o tratamento exige operação humana, como documentado.
+**Riscos residuais no corte inicial:** a versão então publicada ainda não continha a validação reforçada do catálogo nem a correção de overflow. O controle de taxa depende do comportamento do endereço IP encaminhado pelo proxy. O link da proposta é uma capacidade de leitura: quem o recebe vê a proposta minimizada até a expiração. Pedidos de privacidade não apagam automaticamente snapshots imutáveis; o tratamento exige operação humana, como documentado.
 
 ## Qualidade visual e experiência
 
@@ -150,7 +150,7 @@ O manual público tem imagens atuais do laboratório, identificadas como tal em 
 
 ## Parecer e checklist final
 
-**NÃO APTO PARA ENTREGA, pelo critério conservador solicitado.** Não foi encontrada falha dos cálculos oficiais; a classificação decorre dos critérios eliminatórios ainda sem prova: login positivo por senha e disponibilização dos acessos de avaliação para os dois perfis, além da ausência de teste autenticado completo de emissão em produção. As correções P1/P2 permanecem apenas na branch. Esse parecer pode mudar após publicação revisada e comprovação dos acessos e do fluxo, sem necessidade de reimplementar o sistema.
+**NÃO APTO PARA ENTREGA, pelo critério conservador solicitado no corte inicial.** Não foi encontrada falha dos cálculos oficiais; a classificação decorre dos critérios eliminatórios ainda sem prova: login positivo por senha e disponibilização dos acessos de avaliação para os dois perfis, além da ausência de teste autenticado completo de emissão em produção. Naquele momento, as correções P1/P2 permaneciam apenas na branch. A atualização após publicação consta ao fim; a classificação ainda depende de comprovar os acessos e o fluxo, sem necessidade de reimplementar o sistema.
 
 | Item da página 8 e complementos | Estado |
 |---|---|
@@ -172,3 +172,11 @@ O manual público tem imagens atuais do laboratório, identificadas como tal em 
 **Próximas verificações necessárias:** revisar e publicar a branch após aprovação; fornecer credenciais de avaliação por canal privado; executar login positivo dos dois perfis em aba anônima; percorrer emissão e funil reais com contas de teste; gravar P06/P09 em ambiente autorizado e conferir seus motivos no histórico; testar edição de cada seção administrativa e o bloqueio do vendedor; reconferir manual e documentos a 390 px após o deploy. Não enviar senhas ao Git ou ao relatório.
 
 A publicação anterior foi feita pela CLI da Vercel. Confirme explicitamente o novo deploy: o sucesso do GitHub Actions ou um merge, isoladamente, não comprova que a versão auditada está no ar.
+
+## Atualização após a auditoria
+
+Em 15/12/2026, a [PR #2](https://github.com/RaphaelTW/vertice-motor-cotacoes/pull/2) foi incorporada à `main`. As correções saíram primeiro na v1.5.2. Uma verificação adicional encontrou overflow no Design System em 320 px; a v1.5.3 corrigiu esse caso e ampliou o teste E2E para 320 e 390 px. O [CI do commit v1.5.3](https://github.com/RaphaelTW/vertice-motor-cotacoes/actions/runs/49704563687) passou.
+
+A v1.5.3 foi publicada pela CLI na Vercel e o deploy [ficou pronto](https://vercel.com/raphaeltws-projects/vertice-motor-cotacoes/DJg1ZsnmwABS8gmb6wGqFG1Kw2ka) no domínio de produção. Uma navegação anônima verificou 28 combinações de rotas públicas, 320/390 px e temas claro/escuro sem overflow. O laboratório publicado recalculou P01 com R$ 275,05, R$ 329,05 e participação de R$ 5.448,03. A proposta existente respondeu 200 sem login, mantendo `no-store`, `noindex`, `no-referrer` e sem expor e-mail, telefone ou placa completos do cliente. O catálogo hospedado continuou idêntico ao JSON oficial; nenhuma migration ou mutação de dados foi aplicada nesta publicação.
+
+O parecer conservador sobre a **entrega completa** continua condicionado aos acessos de teste e à validação positiva do login por senha de administrador e vendedor, assim como à repetição do fluxo autenticado de ponta a ponta. A publicação das correções resolve os problemas de código e de layout identificados; não substitui essas verificações pendentes.
