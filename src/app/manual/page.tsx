@@ -74,8 +74,9 @@ export default function Manual() {
       <h2>6. Escolha a aparência</h2>
       <p>
         Abra <strong>Ajustes → Aparência</strong>. Claro e Escuro fixam o tema;
-        Automático acompanha o sistema. A escolha é lembrada neste navegador. No
-        celular, use a barra inferior para navegar.
+        Automático acompanha o sistema. A escolha é lembrada neste navegador
+        somente após aceitar as preferências opcionais. No celular, use a barra
+        inferior para navegar.
       </p>
       <img
         src="/manual/inicio-escuro-mobile.png"
@@ -93,8 +94,11 @@ export default function Manual() {
           Use Node.js 22 e execute <code>npm ci</code>.
         </li>
         <li>
-          Crie um projeto gratuito no Supabase e execute{" "}
-          <code>supabase/migrations/001_initial.sql</code> no SQL Editor.
+          Crie um projeto gratuito no Supabase e execute, em ordem, as
+          migrations <code>001_initial.sql</code>,{" "}
+          <code>002_signup_guard.sql</code> e{" "}
+          <code>003_privacy_security.sql</code> da pasta{" "}
+          <code>supabase/migrations</code> no SQL Editor.
         </li>
         <li>
           Copie <code>.env.example</code> para <code>.env.local</code> e
