@@ -1,8 +1,8 @@
 # Histórico de versões — Vértice
 
-Este arquivo relaciona **todos os 19 commits existentes até `2b08dc1`** com suas versões. As versões `v0.1.0` a `v1.4.1` têm tags no Git. A `v1.5.0` reúne os sete commits da branch `feat/lgpd-privacy-security`; ainda não foi publicada nem recebeu tag.
+Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a `v1.4.1` têm tags no Git. A `v1.5.0` reúne a implementação de privacidade e segurança, a correção do teste E2E e a atualização do manual ilustrado.
 
-## v1.5.0 — não publicada (2026-12-15)
+## v1.5.0 — 2026-12-15
 
 - `8149801` — `feat(security): add durable database controls and headers` — migration incremental com pedidos de privacidade, auditoria, rate limit no PostgreSQL, emissão idempotente, CSP com nonce e cabeçalhos de segurança.
 - `545f342` — `feat(quote): preserve idempotent snapshots and expire public links` — repetição de emissão retorna o resultado original; catálogo recebe revisão concorrente; proposta expirada é bloqueada no servidor e expõe menos dados pessoais.
@@ -11,6 +11,10 @@ Este arquivo relaciona **todos os 19 commits existentes até `2b08dc1`** com sua
 - `52f6890` — `feat(lgpd): add privacy center and legal pages` — central de privacidade em Ajustes, solicitações persistidas e páginas `/privacidade`, `/cookies` e `/termos`.
 - `29570c5` — `test(privacy): cover consent, access and database integrity` — testes de consentimento, RLS, auditoria, idempotência, proposta e fluxo de navegador; preservados os dez casos oficiais.
 - `2b08dc1` — `docs: explain privacy controls and deployment steps` — documentação de privacidade, segurança, migration, implantação e limites legais/operacionais.
+- `bf05f7e` — `chore(release): prepare v1.5.0` — histórico de versões e atualização de `package.json` e `package-lock.json` para 1.5.0.
+- `ae60900` — `test(e2e): accept unconfigured CI login state` — valida a tela de entrada com e sem configuração do Supabase; os quatro testes E2E passaram no CI.
+- `b3c25f8` — merge do PR #1 na `main`, preservando os commits anteriores.
+- Atualização das três capturas do manual público para a interface da v1.5.0.
 
 ## v1.4.1 — 2026-12-15
 
