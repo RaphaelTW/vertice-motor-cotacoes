@@ -2,6 +2,13 @@
 
 Este arquivo relaciona os commits do projeto por versão. As versões `v0.1.0` a `v1.5.0` têm tags no Git. A `v1.5.1` corrige a exposição de dados do cliente na serialização da proposta pública.
 
+## v1.5.2 — 2026-12-15
+
+- `8173984` — `fix(catalog): reject invalid pricing configurations` — impede participação sem taxa, faixas de preço sobrepostas e planos sem composição regional; amplia os testes de regras e de persistência.
+- `a050743` — `fix(ui): repair mobile documents and update setup guidance` — elimina rolagem horizontal no manual e nos documentos públicos, atualiza orientações administrativas e de instalação e estabiliza a verificação de formatação no Windows.
+- `61cb3c8` e `5c9c396` — `docs(audit)` — registram a auditoria pré-entrega, a matriz R1–R26, os casos oficiais e o resultado do CI remoto.
+- `c65f837` — merge da PR #2 na `main`, com os testes locais e o GitHub Actions aprovados. Nenhuma migration adicional foi necessária.
+
 ## v1.5.1 — 2026-12-15
 
 - A proposta pública envia ao navegador apenas o primeiro nome e os três primeiros caracteres da placa do cliente. E-mail, celular, sobrenome e placa completa não entram no HTML nem no payload dos componentes.
